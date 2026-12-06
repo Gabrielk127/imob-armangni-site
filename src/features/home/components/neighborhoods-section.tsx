@@ -1,113 +1,93 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from '@/components/icons'
-import { SectionHeading } from '@/components/section-heading'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Building2, Home, Key } from '@/components/icons'
 import { IMAGES } from '@/data/properties'
+import { fadeUp, staggerContainer, viewportOnce } from '@/lib/motion'
 
-const propertyTypesData = [
-  {
-    name: 'Apartamentos',
-    type: 'Apartamento',
-    image: IMAGES.apartment,
-    description: 'Residências urbanas de alto padrão com plantas inteligentes e localização nobre.',
-  },
-  {
-    name: 'Coberturas',
-    type: 'Cobertura',
-    image: IMAGES.terrace,
-    description: 'Penthouses exclusivas e vistas panorâmicas nos pontos mais altos da cidade.',
-  },
-  {
-    name: 'Casas em Condomínio',
-    type: 'Casa em Condomínio',
-    image: IMAGES.condoHouse,
-    description: 'Segurança perimetral, amplos terrenos, lazer privativo e contato com a natureza.',
-  },
-  {
-    name: 'Sobrados',
-    type: 'Sobrado',
-    image: IMAGES.sobrado,
-    description: 'Arquitetura imponente, sofisticação espacial e conforto para toda a família.',
-  },
+const stats = [
+  { icon: Building2, value: 'Gleba', label: 'Palhano' },
+  { icon: Home, value: 'Alto', label: 'Padrão' },
+  { icon: Key, value: '8328-J', label: 'CRECI' },
 ]
 
+const propertyTypes = [
+  { name: 'Apartamentos', type: 'Apartamento', desc: 'Plantas inteligentes nos bairros mais nobres.' },
+  { name: 'Coberturas', type: 'Cobertura', desc: 'Vistas panorâmicas nos pontos mais altos da cidade.' },
+  { name: 'Casas em condomínio', type: 'Casa em Condomínio', desc: 'Segurança, amplos terrenos e lazer privativo.' },
+  { name: 'Sobrados', type: 'Sobrado', desc: 'Arquitetura imponente e conforto para a família.' },
+]
+
+/** Bairros em foco (padrão luxe-vista): imagem grande + números + tipos de imóvel. */
 export function NeighborhoodsSection() {
   return (
-    <section className="bg-night-950 py-24 text-white">
-      {/* Signature Marquee Band (Taste Skill Direction) */}
-      <div className="relative mb-20 overflow-hidden py-5" aria-hidden>
-        <div className="flex w-max animate-[marquee_36s_linear_infinite] hover:[animation-play-state:paused]">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="flex shrink-0 items-center gap-8 px-4">
-              <span className="font-display text-xl sm:text-2xl font-light text-neutral-300">
-                Armangni Negócios Imobiliários
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              <span className="text-body font-light text-brand-300">
-                Gleba Palhano e Região
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              <span className="font-display text-xl sm:text-2xl font-light text-neutral-300">
-                Alto Padrão em Londrina
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              <span className="text-body font-light text-brand-300">
-                Creci 8328-J
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+    <section id="bairros" className="relative bg-surface/60 py-24 md:py-32">
+      <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={viewportOnce}
+          transition={{ type: 'spring', damping: 22, stiffness: 90 }}
+          className="relative"
+        >
+          <div className="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-float)]">
+            <img
+              src={IMAGES.cityB}
+              alt="Vista de Londrina com os edifícios da Gleba Palhano"
+              loading="lazy"
+              decoding="async"
+              className="h-[440px] w-full object-cover sm:h-[520px] lg:h-[640px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-night-950/65 via-transparent to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 rounded-2xl glass p-5 text-white sm:inset-x-6 sm:bottom-6">
+              <div className="text-[10px] uppercase tracking-[0.25em] text-brand-200">Em destaque</div>
+              <div className="mt-1 font-display text-2xl">Gleba Palhano</div>
+              <div className="mt-1 text-small text-white/75">O endereço mais valorizado de Londrina</div>
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+          <div aria-hidden className="absolute -right-6 -top-6 hidden h-32 w-32 rounded-full bg-gradient-gold opacity-40 blur-3xl lg:block" />
+        </motion.div>
 
-      <div className="container-page space-y-14">
-        <SectionHeading
-          dark
-          title="Tipos de Imóveis"
-          description="Residências selecionadas para quem busca mais do que um endereço: uma experiência de vida."
-        />
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="show" viewport={viewportOnce}>
+          <motion.span variants={fadeUp} className="eyebrow block">
+            Bairros em foco
+          </motion.span>
+          <motion.h2 variants={fadeUp} className="mt-3 text-4xl leading-[1.1] text-ink md:text-5xl">
+            Endereços que definem o <span className="italic text-brand-700">alto padrão</span> em Londrina.
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mt-6 max-w-lg text-body text-muted">
+            Atuamos com força na Gleba Palhano e nos condomínios horizontais fechados, com oportunidades
+            selecionadas em Ibiporã, Rolândia e região.
+          </motion.p>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {propertyTypesData.map((item) => (
-            <Link
-              key={item.name}
-              to="/imoveis"
-              search={{ tipo: item.type }}
-              className="group relative flex h-80 flex-col justify-end overflow-hidden rounded-card p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
-            >
-              {/* Imagem de Fundo de Arquitetura */}
-              <img
-                src={item.image}
-                alt={item.name}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-105"
-              />
-
-              {/* Scrim neutro permanente para leitura nítida */}
-              <div
-                aria-hidden
-                className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to top, rgba(10, 10, 11, 0.95) 0%, rgba(10, 10, 11, 0.5) 50%, rgba(10, 10, 11, 0.2) 100%)',
-                }}
-              />
-
-              <div className="relative z-10 space-y-2">
-                <h3 className="font-display text-2xl font-normal tracking-tight text-white group-hover:text-brand-300 transition-colors">
-                  {item.name}
-                </h3>
-                <p className="text-small font-light leading-relaxed text-neutral-300 line-clamp-2">
-                  {item.description}
-                </p>
-                <div className="pt-2 flex items-center gap-2 text-small font-medium text-brand-300 group-hover:text-white transition-colors">
-                  <span>Explorar carteira</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
+          <motion.div variants={fadeUp} className="mt-8 grid grid-cols-3 gap-3">
+            {stats.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-brand-200/70 bg-paper p-4 text-center shadow-soft">
+                <s.icon className="mx-auto h-[18px] w-[18px] text-brand-700" />
+                <div className="mt-2 font-display text-xl text-ink sm:text-2xl">{s.value}</div>
+                <div className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">{s.label}</div>
               </div>
-            </Link>
-          ))}
-        </div>
+            ))}
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-8 space-y-3">
+            {propertyTypes.map((t) => (
+              <Link
+                key={t.name}
+                to="/imoveis"
+                search={{ tipo: t.type }}
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-brand-200/70 bg-paper p-5 transition-colors hover:border-brand-600"
+              >
+                <div>
+                  <div className="font-display text-lg text-ink">{t.name}</div>
+                  <div className="text-small text-muted">{t.desc}</div>
+                </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-ink/70 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )

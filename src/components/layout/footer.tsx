@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Mail, MapPin, Phone } from '@/components/icons'
+import { ArrowRight, Mail, MapPin, Phone } from '@/components/icons'
 import { ADDRESS, EMAIL, PHONE, WHATSAPP, SOCIAL_LINKS, ANUNCIAR_WHATSAPP_LINK } from '@/data/properties'
 import { Logo } from '@/components/layout/header'
 import { Facebook, Instagram, Linkedin, Youtube } from '@/components/icons'
@@ -47,7 +47,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="bg-night-950 text-neutral-300">
-      <div className="container-page py-16">
+      <div className="container-page pb-10 pt-20">
         <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm space-y-5">
             <Logo dark />
@@ -62,7 +62,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-card border border-white/15 text-neutral-300 transition-colors hover:border-brand-400 hover:text-white"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:border-brand-400 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -73,7 +73,7 @@ export function Footer() {
           <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3 lg:max-w-2xl">
             {columns.map((column) => (
               <div key={column.title} className="space-y-4">
-                <h3 className="text-small font-semibold tracking-wider text-brand-300">
+                <h3 className="font-sans text-xs uppercase tracking-[0.25em] text-neutral-400">
                   {column.title}
                 </h3>
                 <ul className="space-y-3">
@@ -104,6 +104,24 @@ export function Footer() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mb-4 grid items-center gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md md:grid-cols-[1fr_auto] md:p-10">
+          <div>
+            <h3 className="font-display text-2xl text-white md:text-3xl">Anuncie seu imóvel com a Armangni.</h3>
+            <p className="mt-2 max-w-xl text-body text-neutral-300">
+              Avaliação de mercado, fotografia profissional e divulgação para uma carteira qualificada de compradores.
+            </p>
+          </div>
+          <a
+            href={ANUNCIAR_WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-13 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-gradient-gold px-7 py-3.5 font-medium text-night-950 shadow-gold"
+          >
+            Anunciar agora
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
 
         <div className="flex flex-col gap-5 py-8 text-small text-neutral-300 md:flex-row md:items-center md:justify-between">

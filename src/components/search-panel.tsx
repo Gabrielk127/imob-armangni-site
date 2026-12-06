@@ -1,120 +1,126 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ChevronDown, Search, SlidersHorizontal } from '@/components/icons'
+import { motion } from 'framer-motion'
+import { ChevronDown, Hash, Home, MapPin, Search, type Icon } from '@/components/icons'
 import type { Purpose } from '@/data/properties'
 import { usePropertyTypes } from '@/hooks/use-property-facets'
-import { buttonClass } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+const tabs: { id: Purpose; label: string }[] = [
+  { id: 'venda', label: 'Comprar' },
+  { id: 'aluguel', label: 'Alugar' },
+]
+
+/** Busca em vidro (padrão luxe-vista) ligada aos filtros reais de /imoveis. */
 export function SearchPanel({ className }: { className?: string }) {
   const navigate = useNavigate()
   const { data: types = [] } = usePropertyTypes()
   const [purpose, setPurpose] = useState<Purpose>('venda')
   const [type, setType] = useState('Todos')
   const [query, setQuery] = useState('')
-
-  const propertyTypes = ['Todos', ...types.map((t) => t.name)]
+  const [code, setCode] = useState('')
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
+    const q = (code.trim() || query.trim())
     void navigate({
       to: '/imoveis',
       search: {
         finalidade: purpose,
         ...(type !== 'Todos' ? { tipo: type } : {}),
-        ...(query.trim() ? { q: query.trim() } : {}),
+        ...(q ? { q } : {}),
       },
     })
   }
 
   return (
-    <div className={cn('relative z-20 mx-auto w-full max-w-4xl', className)}>
-      {/* Seletor de finalidade (Comprar / Alugar) */}
-      <div className="mb-3.5 flex justify-center">
-        <div
-          role="tablist"
-          aria-label="Finalidade da busca"
-          className="inline-flex rounded-card bg-night-950/70 p-1 backdrop-blur-md border border-white/15"
-        >
-          {(['venda', 'aluguel'] as Purpose[]).map((option) => (
-            <button
-              key={option}
-              type="button"
-              role="tab"
-              aria-selected={purpose === option}
-              onClick={() => setPurpose(option)}
-              className={cn(
-                'rounded-card px-6 py-2.5 text-small font-semibold tracking-wide transition-all duration-200 cursor-pointer',
-                purpose === option
-                  ? 'bg-brand-500 text-night-950'
-                  : 'text-neutral-300 hover:text-white'
-              )}
-            >
-              {option === 'venda' ? 'Comprar' : 'Alugar'}
-            </button>
-          ))}
-        </div>
+    <form onSubmit={submit} className={cn('w-full rounded-3xl glass p-3 sm:p-4 md:p-5', className)}>
+      <div
+        role="tablist"
+        aria-label="Finalidade da busca"
+        className="mx-auto flex w-fit gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 sm:mx-0"
+      >
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={purpose === t.id}
+            onClick={() => setPurpose(t.id)}
+            className={cn(
+              'relative rounded-xl px-5 py-2 text-small transition-colors',
+              purpose === t.id ? 'text-night-950' : 'text-white/80 hover:text-white',
+            )}
+          >
+            {purpose === t.id && (
+              <motion.span
+                layoutId="searchTab"
+                transition={{ type: 'spring', damping: 22, stiffness: 220 }}
+                className="absolute inset-0 rounded-xl bg-paper shadow-soft"
+              />
+            )}
+            <span className="relative z-10">{t.label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Formulário de Busca Integrado */}
-      <form
-        onSubmit={submit}
-        className="flex flex-col gap-2.5 rounded-card bg-white p-2.5 border border-white/20 sm:flex-row sm:items-center sm:gap-3"
-      >
-        {/* Seletor do tipo de imóvel */}
-        <label className="relative flex min-w-0 items-center rounded-card border border-neutral-200/90 bg-neutral-50 sm:w-56 sm:border-none sm:bg-surface/60">
-          <span className="sr-only">Tipo de imóvel</span>
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1fr_auto]">
+        <Field icon={Home} label="Tipo de imóvel">
           <select
             value={type}
-            onChange={(event) => setType(event.target.value)}
-            className="w-full appearance-none bg-transparent py-3.5 pl-4 pr-10 text-body font-medium text-ink outline-none cursor-pointer"
+            onChange={(e) => setType(e.target.value)}
+            className="h-11 w-full appearance-none bg-transparent pr-6 text-body text-white outline-none"
           >
-            {propertyTypes.map((option) => (
+            {['Todos', ...types.map((t) => t.name)].map((option) => (
               <option key={option} value={option} className="text-ink">
                 {option === 'Todos' ? 'Todos os tipos' : option}
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-neutral-500" />
-        </label>
+          <ChevronDown className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 text-white/60" />
+        </Field>
 
-        {/* Input de texto para endereço/bairro/código */}
-        <label className="flex min-w-0 flex-1 items-center gap-3 rounded-card border border-neutral-200/90 bg-neutral-50 px-4 py-1 sm:border-none sm:bg-surface/60">
-          <Search className="h-4 w-4 shrink-0 text-neutral-500" />
-          <span className="sr-only">Buscar por termo</span>
+        <Field icon={MapPin} label="Localização">
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Bairro, empreendimento, rua ou código..."
-            className="w-full bg-transparent py-3 text-body font-normal text-ink outline-none placeholder:text-neutral-500"
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Bairro, condomínio ou rua"
+            className="h-11 w-full bg-transparent text-body text-white outline-none placeholder:text-white/50"
           />
-        </label>
+        </Field>
 
-        {/* Botão de Envio */}
-        <button
+        <Field icon={Hash} label="Código">
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="Ex.: AP0123"
+            className="h-11 w-full bg-transparent text-body text-white outline-none placeholder:text-white/50"
+          />
+        </Field>
+
+        <motion.button
           type="submit"
-          className={buttonClass({
-            variant: 'accent',
-            size: 'md',
-            className: 'w-full sm:w-auto font-semibold px-7',
-          })}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: 'spring', damping: 18, stiffness: 320 }}
+          className="inline-flex min-h-16 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-gradient-gold px-8 text-body font-medium text-night-950 shadow-gold sm:col-span-2 lg:col-span-1"
         >
-          <Search className="h-4 w-4 shrink-0" />
-          <span>Buscar</span>
-        </button>
-      </form>
-
-      {/* Ação de filtros rápidos / avançados */}
-      <div className="mt-3 flex justify-center">
-        <button
-          type="button"
-          onClick={submit}
-          className="inline-flex items-center gap-2 text-small font-medium text-neutral-300 transition-colors hover:text-white cursor-pointer"
-        >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-brand-400" />
-          <span>Explorar todos os filtros avançados</span>
-        </button>
+          <Search className="h-5 w-5" />
+          Buscar
+        </motion.button>
       </div>
-    </div>
+    </form>
+  )
+}
+
+function Field({ icon: Icon, label, children }: { icon: Icon; label: string; children: ReactNode }) {
+  return (
+    <label className="relative block rounded-2xl border border-white/10 bg-white/5 px-4 pt-2 text-left transition-colors hover:bg-white/10">
+      <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/60">
+        <Icon className="h-3 w-3 text-brand-300" />
+        {label}
+      </span>
+      {children}
+    </label>
   )
 }

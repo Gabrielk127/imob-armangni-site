@@ -380,10 +380,10 @@ export function PropertyDetails() {
                     Valor do imóvel
                   </span>
                   <p
-                    className={`mt-1 font-sans tracking-tight text-ink ${
+                    className={`mt-1 font-display tracking-tight text-ink ${
                       !property.price || property.price <= 0
                         ? 'text-lead italic text-muted'
-                        : 'text-head font-semibold'
+                        : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
                     }`}
                   >
                     {formatPrice(property)}
