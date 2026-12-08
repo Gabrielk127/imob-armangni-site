@@ -459,15 +459,15 @@ export function PropertyDetails() {
 
       {/* Carrossel de Imóveis Recomendados */}
       {recommended.length > 0 && (
-        <section className="mt-16 bg-night-950 py-16 text-white">
+        <section className="mt-16 bg-brand-300 py-16 text-ink">
           <div className="container-page space-y-8">
             <SectionHeading
-              dark
+              className="[&_.eyebrow]:text-brand-900"
               category="Oportunidades Semelhantes"
               title="Imóveis Recomendados"
               description="Outras opções selecionadas que correspondem ao perfil deste imóvel."
             />
-            <PropertyCarousel properties={recommended} tone="dark" label="Imóveis Recomendados" />
+            <PropertyCarousel properties={recommended} label="Imóveis Recomendados" />
           </div>
         </section>
       )}
