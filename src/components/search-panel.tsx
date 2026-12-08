@@ -39,7 +39,7 @@ export function SearchPanel({ className }: { className?: string }) {
       <div
         role="tablist"
         aria-label="Finalidade da busca"
-        className="grid grid-cols-2 gap-1 rounded-2xl glass p-1 sm:flex sm:w-fit"
+        className="grid grid-cols-2 gap-1 rounded-full glass-night p-1 sm:flex sm:w-fit"
       >
         {tabs.map((t) => (
           <button
@@ -49,7 +49,7 @@ export function SearchPanel({ className }: { className?: string }) {
             aria-selected={purpose === t.id}
             onClick={() => setPurpose(t.id)}
             className={cn(
-              'relative rounded-xl px-5 py-2.5 text-small transition-colors sm:py-2',
+              'relative rounded-full px-6 py-2.5 text-small transition-colors sm:py-2',
               purpose === t.id ? 'text-night-950' : 'text-white/80 hover:text-white',
             )}
           >
@@ -57,7 +57,7 @@ export function SearchPanel({ className }: { className?: string }) {
               <motion.span
                 layoutId="searchTab"
                 transition={{ type: 'spring', damping: 22, stiffness: 220 }}
-                className="absolute inset-0 rounded-xl bg-paper shadow-soft"
+                className="absolute inset-0 rounded-full bg-gradient-gold shadow-gold"
               />
             )}
             <span className="relative z-10">{t.label}</span>
@@ -65,9 +65,9 @@ export function SearchPanel({ className }: { className?: string }) {
         ))}
       </div>
 
-      <div className="mt-2.5 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-stretch sm:gap-2 sm:rounded-2xl sm:glass sm:p-1.5">
+      <div className="mt-2.5 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-stretch sm:gap-2 sm:rounded-2xl sm:rounded-full sm:glass-night sm:p-1.5">
         {/* Tipo */}
-        <label className="relative flex h-14 min-w-0 shrink-0 items-center gap-2 rounded-2xl glass pl-4 pr-9 sm:w-56 sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent sm:pr-8">
+        <label className="relative flex h-14 min-w-0 shrink-0 items-center gap-2 rounded-full glass-night pl-5 pr-9 sm:w-56 sm:bg-none sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent sm:pr-8">
           <Home className="h-4 w-4 shrink-0 text-brand-300" />
           <span className="sr-only">Tipo de imóvel</span>
           <select
@@ -87,7 +87,7 @@ export function SearchPanel({ className }: { className?: string }) {
         <span aria-hidden className="hidden w-px self-stretch bg-white/15 sm:block" />
 
         {/* Barra de pesquisa: texto livre ou código */}
-        <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl glass pl-4 pr-1.5 sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent">
+        <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-full glass-night pl-5 pr-1.5 sm:bg-none sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent">
           {byCode ? <Hash className="h-4 w-4 shrink-0 text-brand-300" /> : <Search className="h-4 w-4 shrink-0 text-brand-300" />}
           <label className="min-w-0 flex-1">
             <span className="sr-only">{byCode ? 'Código do imóvel' : 'Buscar imóvel'}</span>
@@ -115,7 +115,7 @@ export function SearchPanel({ className }: { className?: string }) {
               'inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-3 text-[12px] font-medium transition-colors',
               byCode
                 ? 'border-brand-300 bg-brand-300 text-night-950'
-                : 'border-white/20 bg-white/5 text-white/80 hover:text-white',
+                : 'border-white/15 bg-white/5 text-white/80 hover:text-white',
             )}
           >
             <Hash className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function SearchPanel({ className }: { className?: string }) {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', damping: 18, stiffness: 320 }}
-          className="inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-gradient-gold px-8 text-body font-medium text-night-950 shadow-gold sm:h-auto sm:rounded-xl"
+          className="inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full border border-white/20 bg-gradient-gold px-8 text-body font-medium text-night-950 shadow-gold sm:h-auto"
         >
           <Search className="h-5 w-5" />
           Buscar

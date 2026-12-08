@@ -29,7 +29,7 @@ export function Hero() {
         <motion.div variants={staggerContainer} initial="hidden" animate="show" className="max-w-3xl">
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white/90 sm:text-xs sm:tracking-[0.2em]"
+            className="inline-flex items-center gap-2 rounded-full glass-night px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white/90 sm:text-xs sm:tracking-[0.2em]"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-300" />
             Londrina<span className="hidden sm:inline"> · Gleba Palhano e região</span><span className="sm:hidden"> · Gleba Palhano</span>
@@ -63,7 +63,7 @@ export function Hero() {
             <motion.div
               key={s.label}
               variants={fadeUp}
-              className="flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full glass px-4 py-2 text-[13px] text-white/90 sm:px-5 sm:py-2.5 sm:text-small"
+              className="flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full glass-night px-4 py-2 text-[13px] text-white/90 sm:px-5 sm:py-2.5 sm:text-small"
             >
               <s.icon className="h-4 w-4 text-brand-300" />
               {s.label}
