@@ -42,9 +42,6 @@ export function Hero() {
             Encontre o endereço da sua <span className="italic text-brand-300">próxima história</span>.
           </motion.h1>
 
-          <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-xl text-body text-white/75 sm:mt-6 md:text-lead">
-            Apartamentos, coberturas e casas em condomínios fechados, selecionados a dedo pela Armangni.
-          </motion.p>
         </motion.div>
 
         <motion.div
