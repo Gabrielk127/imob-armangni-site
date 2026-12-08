@@ -47,7 +47,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="bg-night-950 text-neutral-300">
-      <div className="container-page pb-10 pt-20">
+      <div className="container-page pb-24 pt-16 sm:pb-10 sm:pt-20">
         <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm space-y-5">
             <Logo dark />
@@ -106,7 +106,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mb-4 grid items-center gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md md:grid-cols-[1fr_auto] md:p-10">
+        <div className="mb-4 grid items-center gap-6 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md sm:p-8 md:grid-cols-[1fr_auto] md:p-10">
           <div>
             <h3 className="font-display text-2xl text-white md:text-3xl">Anuncie seu imóvel com a Armangni.</h3>
             <p className="mt-2 max-w-xl text-body text-neutral-300">

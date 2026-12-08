@@ -36,7 +36,7 @@ const services = [
 
 export function ValuationSection() {
   return (
-    <section id="anunciar" className="relative bg-paper py-24 md:py-32">
+    <section id="anunciar" className="relative bg-paper py-16 sm:py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
           align="center"
@@ -50,7 +50,7 @@ export function ValuationSection() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3"
+          className="mt-10 grid sm:mt-16 grid-cols-1 gap-6 md:grid-cols-3"
         >
           {services.map((item) => (
             <motion.a
@@ -60,7 +60,7 @@ export function ValuationSection() {
               variants={fadeUp}
               whileHover={{ y: -4 }}
               transition={{ type: 'spring', damping: 22, stiffness: 200 }}
-              className="group flex flex-col rounded-3xl border border-brand-200/70 bg-white p-7 shadow-soft transition-shadow hover:shadow-[var(--shadow-float)]"
+              className="group flex flex-col rounded-3xl border border-brand-200/70 bg-white p-6 sm:p-7 shadow-soft transition-shadow hover:shadow-[var(--shadow-float)]"
             >
               <div className="grid h-14 w-14 place-items-center rounded-2xl border border-brand-500/30 bg-brand-500/15 text-brand-700">
                 <item.icon className="h-[22px] w-[22px]" />

@@ -1,7 +1,7 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { motion } from 'framer-motion'
-import { ChevronDown, Hash, Home, MapPin, Search, type Icon } from '@/components/icons'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ChevronDown, Hash, Home, Search } from '@/components/icons'
 import type { Purpose } from '@/data/properties'
 import { usePropertyTypes } from '@/hooks/use-property-facets'
 import { cn } from '@/lib/utils'
@@ -19,10 +19,11 @@ export function SearchPanel({ className }: { className?: string }) {
   const [type, setType] = useState('Todos')
   const [query, setQuery] = useState('')
   const [code, setCode] = useState('')
+  const [byCode, setByCode] = useState(false)
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    const q = (code.trim() || query.trim())
+    const q = byCode ? code.trim() : query.trim()
     void navigate({
       to: '/imoveis',
       search: {
@@ -34,11 +35,11 @@ export function SearchPanel({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={submit} className={cn('w-full rounded-3xl glass p-3 sm:p-4 md:p-5', className)}>
+    <form onSubmit={submit} className={cn('w-full rounded-[1.75rem] glass p-2.5 sm:rounded-3xl sm:p-4 md:p-5', className)}>
       <div
         role="tablist"
         aria-label="Finalidade da busca"
-        className="mx-auto flex w-fit gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 sm:mx-0"
+        className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 sm:mx-0 sm:flex sm:w-fit"
       >
         {tabs.map((t) => (
           <button
@@ -48,7 +49,7 @@ export function SearchPanel({ className }: { className?: string }) {
             aria-selected={purpose === t.id}
             onClick={() => setPurpose(t.id)}
             className={cn(
-              'relative rounded-xl px-5 py-2 text-small transition-colors',
+              'relative rounded-xl px-5 py-2.5 text-small transition-colors sm:py-2',
               purpose === t.id ? 'text-night-950' : 'text-white/80 hover:text-white',
             )}
           >
@@ -64,12 +65,15 @@ export function SearchPanel({ className }: { className?: string }) {
         ))}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1fr_auto]">
-        <Field icon={Home} label="Tipo de imóvel">
+      <div className="mt-2.5 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-stretch sm:gap-2 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/5 sm:p-1.5">
+        {/* Tipo */}
+        <label className="relative flex h-14 min-w-0 shrink-0 items-center gap-2 rounded-2xl border border-white/10 bg-white/5 pl-4 pr-9 sm:w-56 sm:border-0 sm:bg-transparent sm:pr-8">
+          <Home className="h-4 w-4 shrink-0 text-brand-300" />
+          <span className="sr-only">Tipo de imóvel</span>
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="h-11 w-full appearance-none bg-transparent pr-6 text-body text-white outline-none"
+            className="w-full min-w-0 appearance-none truncate bg-transparent text-body text-white outline-none"
           >
             {['Todos', ...types.map((t) => t.name)].map((option) => (
               <option key={option} value={option} className="text-ink">
@@ -77,33 +81,54 @@ export function SearchPanel({ className }: { className?: string }) {
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 text-white/60" />
-        </Field>
+          <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-white/60" />
+        </label>
 
-        <Field icon={MapPin} label="Localização">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Bairro, condomínio ou rua"
-            className="h-11 w-full bg-transparent text-body text-white outline-none placeholder:text-white/50"
-          />
-        </Field>
+        <span aria-hidden className="hidden w-px self-stretch bg-white/15 sm:block" />
 
-        <Field icon={Hash} label="Código">
-          <input
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="Ex.: AP0123"
-            className="h-11 w-full bg-transparent text-body text-white outline-none placeholder:text-white/50"
-          />
-        </Field>
+        {/* Barra de pesquisa: texto livre ou código */}
+        <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl border border-white/10 bg-white/5 pl-4 pr-1.5 sm:border-0 sm:bg-transparent">
+          {byCode ? <Hash className="h-4 w-4 shrink-0 text-brand-300" /> : <Search className="h-4 w-4 shrink-0 text-brand-300" />}
+          <label className="min-w-0 flex-1">
+            <span className="sr-only">{byCode ? 'Código do imóvel' : 'Buscar imóvel'}</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.input
+                key={byCode ? 'code' : 'text'}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
+                value={byCode ? code : query}
+                onChange={(e) => (byCode ? setCode(e.target.value.toUpperCase()) : setQuery(e.target.value))}
+                placeholder={byCode ? 'Código, ex.: AP0123' : 'Bairro, condomínio, rua...'}
+                inputMode={byCode ? 'text' : 'search'}
+                autoCapitalize={byCode ? 'characters' : 'off'}
+                className="h-11 w-full min-w-0 bg-transparent text-body text-white outline-none placeholder:text-white/50"
+              />
+            </AnimatePresence>
+          </label>
+          <button
+            type="button"
+            aria-pressed={byCode}
+            onClick={() => setByCode((v) => !v)}
+            className={cn(
+              'inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-3 text-[12px] font-medium transition-colors',
+              byCode
+                ? 'border-brand-300 bg-brand-300 text-night-950'
+                : 'border-white/20 bg-white/5 text-white/80 hover:text-white',
+            )}
+          >
+            <Hash className="h-3.5 w-3.5" />
+            {byCode ? 'Texto' : 'Código'}
+          </button>
+        </div>
 
         <motion.button
           type="submit"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', damping: 18, stiffness: 320 }}
-          className="inline-flex min-h-16 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-gradient-gold px-8 text-body font-medium text-night-950 shadow-gold sm:col-span-2 lg:col-span-1"
+          className="inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-gradient-gold px-8 text-body font-medium text-night-950 shadow-gold sm:h-auto sm:rounded-xl"
         >
           <Search className="h-5 w-5" />
           Buscar
@@ -113,14 +138,3 @@ export function SearchPanel({ className }: { className?: string }) {
   )
 }
 
-function Field({ icon: Icon, label, children }: { icon: Icon; label: string; children: ReactNode }) {
-  return (
-    <label className="relative block rounded-2xl border border-white/10 bg-white/5 px-4 pt-2 text-left transition-colors hover:bg-white/10">
-      <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/60">
-        <Icon className="h-3 w-3 text-brand-300" />
-        {label}
-      </span>
-      {children}
-    </label>
-  )
-}

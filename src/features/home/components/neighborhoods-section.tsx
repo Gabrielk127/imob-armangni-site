@@ -20,7 +20,7 @@ const propertyTypes = [
 /** Bairros em foco (padrão luxe-vista): imagem grande + números + tipos de imóvel. */
 export function NeighborhoodsSection() {
   return (
-    <section id="bairros" className="relative bg-surface/60 py-24 md:py-32">
+    <section id="bairros" className="relative bg-surface/60 py-16 sm:py-24 md:py-32">
       <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -35,7 +35,7 @@ export function NeighborhoodsSection() {
               alt="Vista de Londrina com os edifícios da Gleba Palhano"
               loading="lazy"
               decoding="async"
-              className="h-[440px] w-full object-cover sm:h-[520px] lg:h-[640px]"
+              className="h-[380px] w-full object-cover sm:h-[520px] lg:h-[640px]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-night-950/65 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl glass p-5 text-white sm:inset-x-6 sm:bottom-6">
@@ -51,7 +51,7 @@ export function NeighborhoodsSection() {
           <motion.span variants={fadeUp} className="eyebrow block">
             Bairros em foco
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-3 text-4xl leading-[1.1] text-ink md:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-3 text-[2rem] leading-[1.12] text-ink sm:text-4xl md:text-5xl">
             Endereços que definem o <span className="italic text-brand-700">alto padrão</span> em Londrina.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-6 max-w-lg text-body text-muted">
@@ -59,9 +59,9 @@ export function NeighborhoodsSection() {
             selecionadas em Ibiporã, Rolândia e região.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-8 grid grid-cols-3 gap-3">
+          <motion.div variants={fadeUp} className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-brand-200/70 bg-paper p-4 text-center shadow-soft">
+              <div key={s.label} className="rounded-2xl border border-brand-200/70 bg-paper px-2 py-4 text-center shadow-soft sm:p-4">
                 <s.icon className="mx-auto h-[18px] w-[18px] text-brand-700" />
                 <div className="mt-2 font-display text-xl text-ink sm:text-2xl">{s.value}</div>
                 <div className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">{s.label}</div>
@@ -75,7 +75,7 @@ export function NeighborhoodsSection() {
                 key={t.name}
                 to="/imoveis"
                 search={{ tipo: t.type }}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-brand-200/70 bg-paper p-5 transition-colors hover:border-brand-600"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-brand-200/70 bg-paper p-4 sm:p-5 transition-colors hover:border-brand-600"
               >
                 <div>
                   <div className="font-display text-lg text-ink">{t.name}</div>

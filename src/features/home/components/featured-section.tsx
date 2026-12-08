@@ -94,7 +94,7 @@ export function FeaturedSection() {
       : mockProperties.filter((p) => p.type === 'Sobrado')
 
   return (
-    <div id="imoveis" className="space-y-28 bg-paper py-24 md:py-32">
+    <div id="imoveis" className="space-y-20 bg-paper py-16 sm:space-y-28 sm:py-24 md:py-32">
       {/* ── 1. Destaques (Primeiro) ── */}
       <section className="container-page">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

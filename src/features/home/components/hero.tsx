@@ -25,24 +25,24 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-hero" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(10_10_11/0.35)_100%)]" />
 
-      <div className="container-page relative z-10 flex flex-col items-center pb-20 pt-36 text-center md:pb-28 md:pt-44">
+      <div className="container-page relative z-10 flex flex-col items-center pb-14 pt-28 text-center sm:pb-20 sm:pt-36 md:pb-28 md:pt-44">
         <motion.div variants={staggerContainer} initial="hidden" animate="show" className="max-w-3xl">
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-white/90"
+            className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white/90 sm:text-xs sm:tracking-[0.2em]"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-300" />
-            Londrina · Gleba Palhano e região
+            Londrina<span className="hidden sm:inline"> · Gleba Palhano e região</span><span className="sm:hidden"> · Gleba Palhano</span>
           </motion.span>
 
           <motion.h1
             variants={fadeUp}
-            className="mt-6 text-4xl leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="mt-5 text-[2.35rem] leading-[1.06] text-white sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl"
           >
             Encontre o endereço da sua <span className="italic text-brand-300">próxima história</span>.
           </motion.h1>
 
-          <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-body text-white/75 md:text-lead">
+          <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-xl text-body text-white/75 sm:mt-6 md:text-lead">
             Apartamentos, coberturas e casas em condomínios fechados, selecionados a dedo pela Armangni.
           </motion.p>
         </motion.div>
@@ -51,7 +51,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 40, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...spring, delay: 0.3 }}
-          className="mt-12 w-full max-w-5xl"
+          className="mt-8 w-full max-w-5xl sm:mt-12"
         >
           <SearchPanel />
         </motion.div>
@@ -60,13 +60,13 @@ export function Hero() {
           variants={staggerContainer}
           initial="hidden"
           animate="show"
-          className="mt-10 flex flex-wrap justify-center gap-3"
+          className="scrollbar-none -mx-5 mt-8 flex w-[calc(100%+2.5rem)] snap-x gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:mt-10 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0"
         >
           {stats.map((s) => (
             <motion.div
               key={s.label}
               variants={fadeUp}
-              className="flex items-center gap-2 rounded-full glass px-5 py-2.5 text-small text-white/90"
+              className="flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full glass px-4 py-2 text-[13px] text-white/90 sm:px-5 sm:py-2.5 sm:text-small"
             >
               <s.icon className="h-4 w-4 text-brand-300" />
               {s.label}

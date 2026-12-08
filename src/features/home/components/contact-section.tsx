@@ -50,13 +50,14 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contato" className="relative scroll-mt-20 bg-paper py-20 md:py-24">
+    <section id="contato" className="relative scroll-mt-20 bg-paper py-10 sm:py-20 md:py-24">
       <div className="container-page">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-night p-7 text-white shadow-[var(--shadow-float)] sm:p-10 md:p-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-night px-4 py-10 text-white sm:rounded-[2.5rem] shadow-[var(--shadow-float)] sm:p-10 md:p-16">
         <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-6 hidden select-none font-display text-[22rem] leading-none text-white/5 md:block">A</span>
         <span aria-hidden className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="relative space-y-14">
+        <div className="relative space-y-10 sm:space-y-14">
         <SectionHeading
+          className="px-2 sm:px-0"
           dark
           eyebrow="Atendimento personalizado"
           title="Fale com a nossa equipe especializada."
@@ -65,7 +66,7 @@ export function ContactSection() {
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Informações de contato */}
-          <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
+          <div className="flex flex-col justify-between space-y-8 px-2 sm:px-0 lg:col-span-5">
             <div className="space-y-8">
               {/* Telefone / WhatsApp */}
               <a
@@ -90,7 +91,7 @@ export function ContactSection() {
                 <p className="text-small font-medium text-brand-300">
                   E-mail de Atendimento
                 </p>
-                <p className="font-display text-lead font-light text-white transition-colors group-hover:text-brand-300">
+                <p className="break-all font-display text-lead font-light text-white transition-colors group-hover:text-brand-300">
                   {EMAIL}
                 </p>
               </a>
@@ -122,7 +123,7 @@ export function ContactSection() {
 
           {/* Formulário com Taste UI */}
           <div className="lg:col-span-7">
-            <div className="h-full rounded-3xl glass p-6 sm:p-10">
+            <div className="h-full rounded-3xl glass p-5 sm:p-10">
               <AnimatePresence mode="wait">
                 {status === 'success' ? (
                   <motion.div

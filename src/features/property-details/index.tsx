@@ -293,6 +293,7 @@ export function PropertyDetails() {
               )}
 
               {/* Características Privativas */}
+              {property.features.length > 0 && (
               <div className="rounded-card bg-white p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-4">
                 <h2 className="font-display text-2xl font-light text-ink">
                   Características do imóvel
@@ -308,6 +309,7 @@ export function PropertyDetails() {
                   ))}
                 </ul>
               </div>
+              )}
 
               {/* Infraestrutura do Condomínio (se houver) */}
               {property.condoFeatures && property.condoFeatures.length > 0 && (

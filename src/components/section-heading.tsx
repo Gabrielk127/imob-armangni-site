@@ -45,7 +45,7 @@ export function SectionHeading({
       <motion.h2
         variants={fadeUp}
         className={cn(
-          'mt-3 text-4xl leading-[1.1] md:text-5xl',
+          'mt-3 text-[2rem] leading-[1.12] sm:text-4xl md:text-5xl',
           underline && 'gold-underline',
           dark ? 'text-white' : 'text-ink',
         )}
@@ -55,7 +55,7 @@ export function SectionHeading({
       {description && (
         <motion.p
           variants={fadeUp}
-          className={cn('mt-7 text-body leading-relaxed', centered && 'mx-auto', dark ? 'text-white/70' : 'text-muted')}
+          className={cn('mt-6 text-body leading-relaxed sm:mt-7', centered && 'mx-auto', dark ? 'text-white/70' : 'text-muted')}
         >
           {description}
         </motion.p>

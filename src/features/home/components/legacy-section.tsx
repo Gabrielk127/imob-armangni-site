@@ -29,7 +29,7 @@ const features = [
 /** Experiência e segurança (padrão luxe-vista) com a narrativa da Armangni. */
 export function LegacySection() {
   return (
-    <section id="sobre" className="relative bg-surface/60 py-24 md:py-32">
+    <section id="sobre" className="relative bg-surface/60 py-16 sm:py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
           align="center"
@@ -43,7 +43,7 @@ export function LegacySection() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid sm:mt-16 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {features.map((f) => (
             <motion.div
@@ -51,7 +51,7 @@ export function LegacySection() {
               variants={fadeUp}
               whileHover={{ y: -4 }}
               transition={{ type: 'spring', damping: 22, stiffness: 200 }}
-              className="rounded-3xl border border-brand-200/70 bg-white p-7 shadow-soft transition-shadow hover:shadow-[var(--shadow-float)]"
+              className="rounded-3xl border border-brand-200/70 bg-white p-6 sm:p-7 shadow-soft transition-shadow hover:shadow-[var(--shadow-float)]"
             >
               <div className="grid h-14 w-14 place-items-center rounded-2xl border border-brand-500/30 bg-brand-500/15 text-brand-700">
                 <f.icon className="h-[22px] w-[22px]" />
