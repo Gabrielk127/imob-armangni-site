@@ -134,14 +134,14 @@ export function Footer() {
               href={`https://wa.me/${WHATSAPP}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 transition-colors hover:text-white"
+              className="flex items-center gap-2 py-1.5 transition-colors hover:text-white"
             >
               <Phone className="h-4 w-4 text-brand-400 shrink-0" />
               <span>{PHONE}</span>
             </a>
             <a
               href={`mailto:${EMAIL}`}
-              className="flex items-center gap-2 transition-colors hover:text-white"
+              className="flex items-center gap-2 py-1.5 transition-colors hover:text-white"
             >
               <Mail className="h-4 w-4 text-brand-400 shrink-0" />
               <span>{EMAIL}</span>
@@ -155,7 +155,7 @@ export function Footer() {
             href="https://techdeploy.com.br"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
+            className="inline-block py-1.5 transition-colors hover:text-white"
           >
             Desenvolvido por TechDeploy
           </a>

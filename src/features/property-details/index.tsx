@@ -246,17 +246,17 @@ export function PropertyDetails() {
               </div>
 
               {/* Barra de Especificações */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-card bg-white p-5 shadow-[var(--shadow-card)]">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-card bg-white p-4 sm:p-5 shadow-[var(--shadow-card)]">
                 {stats.map(({ icon: Icon, value, label }) => (
-                  <div key={label} className="flex items-center gap-3 p-1">
-                    <span className="grid h-11 w-11 place-items-center rounded-card bg-surface text-ink shrink-0">
+                  <div key={label} className="flex min-w-0 items-center gap-2.5 p-1 sm:gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-card bg-surface text-ink shrink-0 sm:h-11 sm:w-11">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-sans text-lead font-semibold leading-tight text-ink">
                         {value}
                       </p>
-                      <p className="text-small text-muted">{label}</p>
+                      <p className="text-small text-muted break-words">{label}</p>
                     </div>
                   </div>
                 ))}

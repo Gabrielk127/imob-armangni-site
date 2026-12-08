@@ -88,11 +88,11 @@ export function PropertyCard({ property }: { property: Property }) {
 
         {/* Badge do Código do Imóvel (Texto >= 13px em caixa mista, sem tracking excessivo) */}
         <div className="absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-full glass px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white">
+          <span className="rounded-full glass px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white">
             Cód. {property.code}
           </span>
           {property.featured && (
-            <span className="rounded-full bg-gradient-gold px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-night-950">
+            <span className="rounded-full bg-gradient-gold px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-night-950">
               Destaque
             </span>
           )}

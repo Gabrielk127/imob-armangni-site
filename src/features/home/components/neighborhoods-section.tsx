@@ -39,7 +39,7 @@ export function NeighborhoodsSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-night-950/65 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl glass p-5 text-white sm:inset-x-6 sm:bottom-6">
-              <div className="text-[10px] uppercase tracking-[0.25em] text-brand-200">Em destaque</div>
+              <div className="text-[11px] uppercase tracking-[0.25em] text-brand-200">Em destaque</div>
               <div className="mt-1 font-display text-2xl">Gleba Palhano</div>
               <div className="mt-1 text-small text-white/75">O endereço mais valorizado de Londrina</div>
             </div>
@@ -64,7 +64,7 @@ export function NeighborhoodsSection() {
               <div key={s.label} className="rounded-2xl border border-brand-200/70 bg-paper px-2 py-4 text-center shadow-soft sm:p-4">
                 <s.icon className="mx-auto h-[18px] w-[18px] text-brand-700" />
                 <div className="mt-2 font-display text-xl text-ink sm:text-2xl">{s.value}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">{s.label}</div>
+                <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted">{s.label}</div>
               </div>
             ))}
           </motion.div>
