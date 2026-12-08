@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { Crown, ShieldCheck, Sparkles } from '@/components/icons'
-import { IMAGES, IMAGE_IDS, imgSrcSet } from '@/data/properties'
 import { SearchPanel } from '@/components/search-panel'
 import { fadeUp, spring, staggerContainer } from '@/lib/motion'
 
@@ -14,14 +13,15 @@ export function Hero() {
   return (
     <section id="topo" className="relative min-h-[92vh] w-full overflow-hidden bg-night-950">
       <img
-        src={IMAGES.heroPool}
-        srcSet={imgSrcSet(IMAGE_IDS.heroPool)}
+        src="/images/hero.jpg"
+        srcSet="/images/hero-1000.jpg 1000w, /images/hero.jpg 2000w"
         sizes="100vw"
-        alt="Residência de alto padrão com piscina"
-        className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+        alt="Casa de alto padrão com piscina de borda infinita ao pôr do sol"
+        className="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center"
         fetchPriority="high"
         decoding="async"
       />
+      <div className="absolute inset-0 bg-night-950/30" />
       <div className="absolute inset-0 bg-gradient-hero" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(10_10_11/0.35)_100%)]" />
 
