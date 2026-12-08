@@ -459,11 +459,11 @@ export function PropertyDetails() {
 
       {/* Carrossel de Imóveis Recomendados */}
       {recommended.length > 0 && (
-        <section className="mt-16 bg-[linear-gradient(135deg,#6b4a32,#8a6243)] py-16 text-white">
+        <section className="mt-16 bg-gradient-night py-16 text-white">
           <div className="container-page space-y-8">
             <SectionHeading
               dark
-              className="[&_.eyebrow]:text-[#e6cdb3] [&_p]:text-white/80"
+              className="[&_.eyebrow]:text-brand-300 [&_p]:text-white/80"
               category="Oportunidades Semelhantes"
               title="Imóveis Recomendados"
               description="Outras opções selecionadas que correspondem ao perfil deste imóvel."
