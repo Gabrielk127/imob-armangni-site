@@ -35,11 +35,11 @@ export function SearchPanel({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={submit} className={cn('w-full rounded-[1.75rem] glass p-2.5 sm:rounded-3xl sm:p-4 md:p-5', className)}>
+    <form onSubmit={submit} className={cn('w-full', className)}>
       <div
         role="tablist"
         aria-label="Finalidade da busca"
-        className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 sm:mx-0 sm:flex sm:w-fit"
+        className="grid grid-cols-2 gap-1 rounded-2xl glass p-1 sm:flex sm:w-fit"
       >
         {tabs.map((t) => (
           <button
@@ -65,9 +65,9 @@ export function SearchPanel({ className }: { className?: string }) {
         ))}
       </div>
 
-      <div className="mt-2.5 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-stretch sm:gap-2 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/5 sm:p-1.5">
+      <div className="mt-2.5 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-stretch sm:gap-2 sm:rounded-2xl sm:glass sm:p-1.5">
         {/* Tipo */}
-        <label className="relative flex h-14 min-w-0 shrink-0 items-center gap-2 rounded-2xl border border-white/10 bg-white/5 pl-4 pr-9 sm:w-56 sm:border-0 sm:bg-transparent sm:pr-8">
+        <label className="relative flex h-14 min-w-0 shrink-0 items-center gap-2 rounded-2xl glass pl-4 pr-9 sm:w-56 sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent sm:pr-8">
           <Home className="h-4 w-4 shrink-0 text-brand-300" />
           <span className="sr-only">Tipo de imóvel</span>
           <select
@@ -87,7 +87,7 @@ export function SearchPanel({ className }: { className?: string }) {
         <span aria-hidden className="hidden w-px self-stretch bg-white/15 sm:block" />
 
         {/* Barra de pesquisa: texto livre ou código */}
-        <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl border border-white/10 bg-white/5 pl-4 pr-1.5 sm:border-0 sm:bg-transparent">
+        <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl glass pl-4 pr-1.5 sm:shadow-none sm:backdrop-blur-none sm:border-0 sm:bg-transparent">
           {byCode ? <Hash className="h-4 w-4 shrink-0 text-brand-300" /> : <Search className="h-4 w-4 shrink-0 text-brand-300" />}
           <label className="min-w-0 flex-1">
             <span className="sr-only">{byCode ? 'Código do imóvel' : 'Buscar imóvel'}</span>
