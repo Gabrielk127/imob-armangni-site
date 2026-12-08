@@ -37,7 +37,7 @@ export function Hero() {
 
           <motion.h1
             variants={fadeUp}
-            className="mt-5 text-[2.35rem] leading-[1.06] text-white sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl"
+            className="mt-5 font-serif font-normal tracking-[-0.015em] text-[2.35rem] leading-[1.06] text-white sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl"
           >
             Encontre o endereço da sua <span className="italic text-brand-300">próxima história</span>.
           </motion.h1>

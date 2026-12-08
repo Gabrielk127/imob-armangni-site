@@ -52,7 +52,7 @@ export function NeighborhoodsSection() {
             Bairros em foco
           </motion.span>
           <motion.h2 variants={fadeUp} className="mt-3 text-[2rem] leading-[1.12] text-ink sm:text-4xl md:text-5xl">
-            Endereços que definem o <span className="italic text-brand-700">alto padrão</span> em Londrina.
+            Endereços que definem o <span className="text-brand-700">alto padrão</span> em Londrina.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-6 max-w-lg text-body text-muted">
             Atuamos com força na Gleba Palhano e nos condomínios horizontais fechados, com oportunidades
