@@ -1,13 +1,7 @@
 import { motion } from 'framer-motion'
-import { Crown, ShieldCheck, Sparkles } from '@/components/icons'
 import { SearchPanel } from '@/components/search-panel'
 import { fadeUp, spring, staggerContainer } from '@/lib/motion'
 
-const stats = [
-  { icon: Sparkles, label: 'Curadoria de alto padrão' },
-  { icon: ShieldCheck, label: 'CRECI 8328-J' },
-  { icon: Crown, label: 'Atendimento personalizado' },
-]
 
 export function Hero() {
   return (
@@ -55,23 +49,6 @@ export function Hero() {
           <SearchPanel />
         </motion.div>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-          className="scrollbar-none -mx-5 mt-8 flex w-[calc(100%+2.5rem)] snap-x gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:mt-10 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0"
-        >
-          {stats.map((s) => (
-            <motion.div
-              key={s.label}
-              variants={fadeUp}
-              className="flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full glass-night px-4 py-2 text-[13px] text-white/90 sm:px-5 sm:py-2.5 sm:text-small"
-            >
-              <s.icon className="h-4 w-4 text-brand-300" />
-              {s.label}
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
     </section>
   )
