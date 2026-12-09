@@ -1,52 +1,65 @@
+import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { fadeUp, staggerContainer, viewportOnce } from '@/lib/motion'
 
 interface SectionHeadingProps {
-  category?: string
+  /** rótulo pequeno em caixa alta acima do título */
   eyebrow?: string
+  /** alias antigo de `eyebrow` */
+  category?: string
   title: string
   description?: string
   align?: 'center' | 'left'
   dark?: boolean
+  /** traço dourado sob o título */
+  underline?: boolean
   className?: string
 }
 
 export function SectionHeading({
+  eyebrow,
+  category,
   title,
   description,
   align = 'left',
   dark = false,
+  underline = true,
   className,
 }: SectionHeadingProps) {
   const centered = align === 'center'
+  const label = eyebrow ?? category
 
   return (
-    <div
-      className={cn(
-        'max-w-3xl space-y-2.5',
-        centered ? 'mx-auto text-center' : 'text-left',
-        className
-      )}
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      className={cn('max-w-2xl', centered ? 'mx-auto text-center' : 'text-left', className)}
     >
-
-      <h2
+      {label && (
+        <motion.span variants={fadeUp} className={cn('eyebrow block', dark && 'text-brand-300')}>
+          {label}
+        </motion.span>
+      )}
+      <motion.h2
+        variants={fadeUp}
         className={cn(
-          'font-display text-head font-light leading-[1.08] tracking-tight',
-          dark ? 'text-white' : 'text-ink'
+          'mt-3 text-[2rem] leading-[1.12] sm:text-4xl md:text-5xl',
+          underline && 'gold-underline',
+          dark ? 'text-white' : 'text-ink',
         )}
       >
         {title}
-      </h2>
-
+      </motion.h2>
       {description && (
-        <p
-          className={cn(
-            'text-body leading-relaxed max-w-2xl',
-            dark ? 'text-neutral-300' : 'text-muted'
-          )}
+        <motion.p
+          variants={fadeUp}
+          className={cn('mt-6 text-body leading-relaxed sm:mt-7', centered && 'mx-auto', dark ? 'text-white/70' : 'text-muted')}
         >
           {description}
-        </p>
+        </motion.p>
       )}
-    </div>
+    </motion.div>
   )
 }

@@ -1,69 +1,66 @@
-import { Link } from '@tanstack/react-router'
-import { ArmangniMark } from '@/components/icons'
-import logoBranco from '@/images/logo-branco.png'
-import { buttonClass } from '@/components/ui/button'
+import { motion } from 'framer-motion'
+import { Crown, FileSignature, ShieldCheck, Sparkles } from '@/components/icons'
+import { SectionHeading } from '@/components/section-heading'
+import { fadeUp, staggerContainer, viewportOnce } from '@/lib/motion'
 
+const features = [
+  {
+    icon: Sparkles,
+    title: 'Curadoria criteriosa',
+    desc: 'Só entra na carteira o imóvel que nós mesmos recomendaríamos a um cliente exigente.',
+  },
+  {
+    icon: Crown,
+    title: 'Atendimento personalizado',
+    desc: 'Um consultor dedicado acompanha você da primeira visita à entrega das chaves.',
+  },
+  {
+    icon: FileSignature,
+    title: 'Segurança jurídica',
+    desc: 'Análise documental cuidadosa em cada etapa da negociação.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Discrição absoluta',
+    desc: 'Negociações de patrimônio conduzidas com sigilo e respeito à sua privacidade.',
+  },
+]
+
+/** Experiência e segurança (padrão luxe-vista) com a narrativa da Armangni. */
 export function LegacySection() {
   return (
-    <section className="bg-surface/50 py-24">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-2">
-        {/* Card Visual Institucional */}
-        <div className="relative mx-auto w-full max-w-lg">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-night-950 p-8">
-            <div className="flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-card bg-white/10 text-brand-300">
-                  <ArmangniMark className="h-6 w-8" />
-                </span>
-                <span className="text-small font-medium text-brand-300">
-                  Creci 8328-J
-                </span>
-              </div>
+    <section id="sobre" className="relative bg-surface/60 py-16 sm:py-24 md:py-32">
+      <div className="container-page">
+        <SectionHeading
+          align="center"
+          eyebrow="Experiência e segurança"
+          title="Atendimento e discrição para negociar patrimônio."
+          description="A Armangni Negócios Imobiliários nasceu para guiar investidores e famílias que exigem curadoria criteriosa, segurança jurídica e discrição ao negociar imóveis de valor."
+        />
 
-              <div>
-                <img
-                  src={logoBranco}
-                  alt="Armangni Negócios Imobiliários"
-                  width={200}
-                  height={50}
-                  className="h-10 w-auto object-contain opacity-95"
-                />
-                <p className="mt-3 text-small text-neutral-300">
-                  Assessoria imobiliária especializada em alto padrão.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Narrativa da Marca */}
-        <div className="text-left">
-          <h2 className="font-display text-head font-light leading-[1.08] tracking-tight text-ink">
-            Atendimento e discrição
-          </h2>
-
-          <p className="mt-6 text-body leading-relaxed text-ink">
-            A Armangni Negócios Imobiliários nasceu com o propósito de guiar investidores e famílias que exigem curadoria criteriosa, segurança jurídica e discrição absoluta ao negociar patrimônios de valor.
-          </p>
-
-          <p className="mt-4 text-body leading-relaxed text-muted">
-            Atuamos fortemente em Londrina, com ênfase na <strong>Gleba Palhano</strong> e condomínios horizontais fechados, além de oportunidades selecionadas em Ibiporã, Rolândia e região.
-          </p>
-
-          <div className="mt-8">
-            <Link
-              to="/"
-              hash="contato"
-              className={buttonClass({
-                variant: 'primary',
-                size: 'md',
-                className: 'font-semibold',
-              })}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-10 grid sm:mt-16 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {features.map((f) => (
+            <motion.div
+              key={f.title}
+              variants={fadeUp}
+              whileHover={{ y: -4 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 200 }}
+              className="rounded-3xl border border-brand-200/70 bg-white p-6 sm:p-7 shadow-soft transition-shadow hover:shadow-[var(--shadow-float)]"
             >
-              Fale com um Especialista
-            </Link>
-          </div>
-        </div>
+              <div className="grid h-14 w-14 place-items-center rounded-2xl border border-brand-500/30 bg-brand-500/15 text-brand-700">
+                <f.icon className="h-[22px] w-[22px]" />
+              </div>
+              <h3 className="mt-6 font-display text-xl text-ink">{f.title}</h3>
+              <p className="mt-2 text-small leading-relaxed text-muted">{f.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )

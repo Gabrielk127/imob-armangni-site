@@ -50,17 +50,23 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contato" className="relative bg-night-950 py-24 scroll-mt-20 text-white">
-      <div className="container-page space-y-16">
+    <section id="contato" className="relative scroll-mt-20 bg-paper py-10 sm:py-20 md:py-24">
+      <div className="container-page">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-night px-4 py-10 text-white sm:rounded-[2.5rem] shadow-[var(--shadow-float)] sm:p-10 md:p-16">
+        <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-6 hidden select-none font-display text-[22rem] leading-none text-white/5 md:block">A</span>
+        <span aria-hidden className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="relative space-y-10 sm:space-y-14">
         <SectionHeading
+          className="px-2 sm:px-0"
           dark
-          title="Fale com a nossa equipe especializada"
-          description="Atendimento com discrição e assessoria completa para esclarecer dúvidas, agendar visitas ou anunciar seu imóvel em Londrina."
+          eyebrow="Atendimento personalizado"
+          title="Fale com a nossa equipe especializada."
+          description="Atendimento com discrição e assessoria completa para tirar dúvidas, agendar visitas ou anunciar seu imóvel em Londrina."
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Informações de contato */}
-          <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
+          <div className="flex flex-col justify-between space-y-8 px-2 sm:px-0 lg:col-span-5">
             <div className="space-y-8">
               {/* Telefone / WhatsApp */}
               <a
@@ -85,7 +91,7 @@ export function ContactSection() {
                 <p className="text-small font-medium text-brand-300">
                   E-mail de Atendimento
                 </p>
-                <p className="font-display text-lead font-light text-white transition-colors group-hover:text-brand-300">
+                <p className="break-all font-display text-lead font-light text-white transition-colors group-hover:text-brand-300">
                   {EMAIL}
                 </p>
               </a>
@@ -117,7 +123,7 @@ export function ContactSection() {
 
           {/* Formulário com Taste UI */}
           <div className="lg:col-span-7">
-            <div className="h-full rounded-card border border-white/10 bg-night-800 p-6 sm:p-10">
+            <div className="h-full rounded-3xl glass p-5 sm:p-10">
               <AnimatePresence mode="wait">
                 {status === 'success' ? (
                   <motion.div
@@ -171,7 +177,7 @@ export function ContactSection() {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full rounded-card border border-white/15 bg-night-950 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
+                          className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
                           placeholder="Seu nome"
                         />
                       </div>
@@ -186,7 +192,7 @@ export function ContactSection() {
                           id="phone"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full rounded-card border border-white/15 bg-night-950 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
+                          className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
                           placeholder="(43) 99999-0000"
                         />
                       </div>
@@ -203,7 +209,7 @@ export function ContactSection() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-card border border-white/15 bg-night-950 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
+                        className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none"
                         placeholder="seu.email@exemplo.com"
                       />
                     </div>
@@ -221,10 +227,10 @@ export function ContactSection() {
                               key={item.id}
                               type="button"
                               onClick={() => setFormData({ ...formData, preference: item.id })}
-                              className={`rounded-card py-2.5 text-small font-medium transition-colors ${
+                              className={`rounded-full py-2.5 text-small font-medium transition-colors ${
                                 isActive
-                                  ? 'bg-brand-500 text-night-950 font-semibold'
-                                  : 'bg-night-950 text-neutral-300 hover:text-white'
+                                  ? 'bg-gradient-gold text-night-950 font-semibold'
+                                  : 'bg-white/5 text-neutral-300 hover:text-white'
                               }`}
                             >
                               {item.label}
@@ -245,7 +251,7 @@ export function ContactSection() {
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full rounded-card border border-white/15 bg-night-950 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none resize-none"
+                        className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-body text-white placeholder-neutral-500 transition-colors focus:border-brand-400 focus:outline-none resize-none"
                         placeholder="Descreva o perfil do imóvel procurado, bairro de interesse ou dúvidas..."
                       />
                     </div>
@@ -286,6 +292,8 @@ export function ContactSection() {
             </div>
           </div>
         </div>
+        </div>
+      </div>
       </div>
     </section>
   )

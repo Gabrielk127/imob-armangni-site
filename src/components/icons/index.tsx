@@ -65,3 +65,14 @@ export { X, Check } from './glyphs'
 // ── Marca e redes sociais (SVGs próprios do projeto) ──
 export { ArmangniMark } from './armangni-mark'
 export * from './social-icons'
+
+// ── Visual luxe-vista ──
+export { default as ShieldCheck } from '~icons/solar/shield-check-linear'
+export { default as Crown } from '~icons/solar/crown-linear'
+export { default as TrendingUp } from '~icons/solar/graph-up-linear'
+export { default as ArrowUpRight } from '~icons/solar/arrow-right-up-linear'
+export { default as Hash } from '~icons/solar/hashtag-linear'
+export { default as Tag } from '~icons/solar/tag-price-linear'
+export { default as CalendarCheck } from '~icons/solar/calendar-mark-linear'
+export { default as FileSignature } from '~icons/solar/pen-new-square-linear'
+export { default as Key } from '~icons/solar/key-linear'

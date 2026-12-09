@@ -109,7 +109,7 @@ export function PrivacyPolicy() {
             </p>
             <div className="rounded-xl border border-white/10 bg-night-900 p-4 sm:p-6 space-y-2 text-body">
               <p className="text-white font-medium">Armangni Negócios Imobiliários</p>
-              <p className="text-neutral-400">E-mail: <a href={`mailto:${EMAIL}`} className="text-brand-300 hover:underline">{EMAIL}</a></p>
+              <p className="text-neutral-400">E-mail: <a href={`mailto:${EMAIL}`} className="break-all text-brand-300 hover:underline">{EMAIL}</a></p>
               <p className="text-neutral-400">Telefone / WhatsApp: <span className="text-white">{PHONE}</span></p>
               <p className="text-neutral-400 flex items-center gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-brand-400" />

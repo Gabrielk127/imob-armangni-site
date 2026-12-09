@@ -1,76 +1,54 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { ArrowDown } from '@/components/icons'
-import { IMAGES, IMAGE_IDS, imgSrcSet } from '@/data/properties'
+import { motion } from 'framer-motion'
 import { SearchPanel } from '@/components/search-panel'
+import { fadeUp, spring, staggerContainer } from '@/lib/motion'
+
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '16%'])
-
   return (
-    <section
-      ref={ref}
-      id="topo"
-      className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-night-950 pb-16 pt-24 text-white sm:pb-20 sm:pt-28"
-    >
-      {/* Imagem de Fundo em alta resolução com Scrim Neutro */}
-      <motion.div
-        style={{ y: reduce ? '0%' : imageY }}
-        className="absolute inset-0 z-0 h-[116%] w-full"
-      >
+    <section id="topo" className="relative z-10 min-h-svh w-full bg-night-950">
+      <div className="absolute inset-0 overflow-hidden">
         <img
-          src={IMAGES.heroNight}
-          srcSet={imgSrcSet(IMAGE_IDS.heroNight)}
+          src="/images/hero.jpg"
+          srcSet="/images/hero-1000.jpg 1000w, /images/hero.jpg 2000w"
           sizes="100vw"
-          alt="Fachada de residência de alto padrão em Londrina"
-          className="kenburns h-full w-full object-cover object-[center_40%]"
+          alt="Casa de alto padrão com piscina de borda infinita ao pôr do sol"
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center"
           fetchPriority="high"
           decoding="async"
         />
-
-        {/* Scrim vertical calibrado para contraste legível e imersão */}
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'linear-gradient(to bottom, rgba(10, 10, 11, 0.75) 0%, rgba(10, 10, 11, 0.45) 50%, rgba(10, 10, 11, 0.95) 100%)',
-          }}
-        />
-      </motion.div>
-
-      {/* Conteúdo Central do Hero */}
-      <div className="container-page relative z-10 flex flex-1 flex-col items-center justify-center text-center">
-        {/* Título Principal — renderizado diretamente sem atraso para LCP rápido e leitura imediata */}
-        <h1 className="max-w-4xl font-display text-[clamp(2.35rem,6vw,5.5rem)] font-light leading-[1.04] tracking-tight text-white">
-          Imóveis de alto padrão
-        </h1>
-
-        {/* Frase de apoio com alto contraste */}
-        <p className="mt-5 max-w-2xl text-lead font-light leading-relaxed text-neutral-200">
-          Curadoria criteriosa em Londrina: apartamentos, coberturas e casas em condomínios fechados.
-        </p>
-
-        {/* Painel de Busca Centralizado */}
-        <div className="mt-8 w-full max-w-3xl sm:mt-10">
-          <SearchPanel />
-        </div>
+        <div className="absolute inset-0 bg-night-950/30" />
+        <div className="absolute inset-0 bg-gradient-hero" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(10_10_11/0.35)_100%)]" />
       </div>
 
-      {/* Indicador sutil de rolagem */}
-      <div
-        className="pointer-events-none absolute bottom-5 right-8 z-10 hidden items-center gap-2 text-small tracking-wider text-neutral-400 sm:flex"
-        aria-hidden
-      >
-        <span>Explorar</span>
-        <ArrowDown className="h-4 w-4 animate-bounce text-brand-400" />
+      <div className="container-page relative z-10 flex min-h-svh flex-col items-center justify-center pb-12 pt-24 text-center sm:pb-16 sm:pt-28">
+        <motion.div variants={staggerContainer} initial="hidden" animate="show" className="max-w-3xl">
+          <motion.span
+            variants={fadeUp}
+            className="inline-flex items-center gap-2 rounded-full glass-night px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white/90 sm:text-xs sm:tracking-[0.2em]"
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-300" />
+            Londrina<span className="hidden sm:inline"> · Gleba Palhano e região</span><span className="sm:hidden"> · Gleba Palhano</span>
+          </motion.span>
+
+          <motion.h1
+            variants={fadeUp}
+            className="mt-5 font-serif font-normal tracking-[-0.015em] text-[2.35rem] leading-[1.06] text-white sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl"
+          >
+            Encontre o endereço da sua <span className="italic text-brand-300">próxima história</span>.
+          </motion.h1>
+
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...spring, delay: 0.3 }}
+          className="relative z-20 mt-8 w-full max-w-5xl sm:mt-12"
+        >
+          <SearchPanel />
+        </motion.div>
+
       </div>
     </section>
   )

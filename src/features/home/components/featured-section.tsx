@@ -6,7 +6,6 @@ import { PropertyCarousel } from '@/components/property-carousel'
 import { SectionHeading } from '@/components/section-heading'
 import { Skeleton } from '@/components/ui/skeleton'
 import { buttonClass } from '@/components/ui/button'
-import { properties as mockProperties } from '@/data/properties'
 
 function CarouselSkeleton() {
   return (
@@ -35,9 +34,7 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const featuredProperties =
-    featuredData?.data && featuredData.data.length > 0
-      ? featuredData.data
-      : mockProperties.filter((p) => p.featured)
+    featuredData?.data ?? []
 
   // 2. Carrossel: Casas em condomínio
   const { data: housesData, isPending: isHousesPending } = usePropertiesList({
@@ -47,13 +44,7 @@ export function FeaturedSection() {
   })
   const condoHouseProperties = (() => {
     const list =
-      housesData?.data && housesData.data.length > 0
-        ? housesData.data
-        : mockProperties.filter(
-            (p) =>
-              p.type === 'Casa em Condomínio' ||
-              p.title?.toLowerCase().includes('casa')
-          )
+      housesData?.data ?? []
 
     // Prioriza casas que possuem condomínio cadastrado ou menção a condomínio
     const withCondo = list.filter(
@@ -76,11 +67,7 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const apartmentProperties =
-    apartmentsData?.data && apartmentsData.data.length > 0
-      ? apartmentsData.data
-      : mockProperties.filter(
-          (p) => p.type === 'Apartamento' || p.type === 'Cobertura'
-        )
+    apartmentsData?.data ?? []
 
   // 4. Carrossel: Sobrados
   const { data: sobradosData, isPending: isSobradosPending } = usePropertiesList({
@@ -89,16 +76,15 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const sobradoProperties =
-    sobradosData?.data && sobradosData.data.length > 0
-      ? sobradosData.data
-      : mockProperties.filter((p) => p.type === 'Sobrado')
+    sobradosData?.data ?? []
 
   return (
-    <div className="bg-white py-20 space-y-24">
+    <div id="imoveis" className="space-y-20 bg-paper py-16 sm:space-y-28 sm:py-24 md:py-32">
       {/* ── 1. Destaques (Primeiro) ── */}
       <section className="container-page">
-        <div className="max-w-3xl space-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            eyebrow="Seleção exclusiva"
             title="Imóveis em destaque"
             description="Uma curadoria exclusiva de residências com alto padrão construtivo e excelente localização."
           />
@@ -124,7 +110,7 @@ export function FeaturedSection() {
           ) : featuredProperties.length > 0 ? (
             <PropertyCarousel properties={featuredProperties} label="Imóveis em Destaque" />
           ) : (
-            <div className="rounded-card bg-surface p-12 text-center text-body text-muted">
+            <div className="rounded-3xl bg-surface p-12 text-center text-body text-muted">
               Nenhum imóvel em destaque encontrado no momento.
             </div>
           )}
@@ -133,8 +119,9 @@ export function FeaturedSection() {
 
       {/* ── 2. Casas em condomínio ── */}
       <section className="container-page">
-        <div className="max-w-3xl space-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            eyebrow="Segurança e natureza"
             title="Casas em condomínio"
             description="Residências exclusivas com amplos terrenos, lazer privativo e a tranquilidade que sua família busca."
           />
@@ -160,7 +147,7 @@ export function FeaturedSection() {
           ) : condoHouseProperties.length > 0 ? (
             <PropertyCarousel properties={condoHouseProperties} label="Casas em Condomínio Fechado" />
           ) : (
-            <div className="rounded-card bg-surface p-12 text-center text-body text-muted">
+            <div className="rounded-3xl bg-surface p-12 text-center text-body text-muted">
               Nenhuma casa em condomínio encontrada no momento.
             </div>
           )}
@@ -169,8 +156,9 @@ export function FeaturedSection() {
 
       {/* ── 3. Apartamentos & Coberturas ── */}
       <section className="container-page">
-        <div className="max-w-3xl space-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            eyebrow="Vida na cidade"
             title="Apartamentos e coberturas"
             description="Ambientes integrados, segurança completa e localizações estratégicas nos bairros mais nobres."
           />
@@ -196,7 +184,7 @@ export function FeaturedSection() {
           ) : apartmentProperties.length > 0 ? (
             <PropertyCarousel properties={apartmentProperties} label="Apartamentos de Alto Padrão" />
           ) : (
-            <div className="rounded-card bg-surface p-12 text-center text-body text-muted">
+            <div className="rounded-3xl bg-surface p-12 text-center text-body text-muted">
               Nenhum apartamento encontrado no momento.
             </div>
           )}
@@ -205,8 +193,9 @@ export function FeaturedSection() {
 
       {/* ── 4. Sobrados ── */}
       <section className="container-page">
-        <div className="max-w-3xl space-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            eyebrow="Espaço para a família"
             title="Sobrados exclusivos"
             description="Espaço inteligente em múltiplos pavimentos com arquitetura contemporânea e excelente privacidade."
           />
@@ -232,7 +221,7 @@ export function FeaturedSection() {
           ) : sobradoProperties.length > 0 ? (
             <PropertyCarousel properties={sobradoProperties} label="Sobrados Exclusivos" />
           ) : (
-            <div className="rounded-card bg-surface p-12 text-center text-body text-muted">
+            <div className="rounded-3xl bg-surface p-12 text-center text-body text-muted">
               Nenhum sobrado encontrado no momento.
             </div>
           )}

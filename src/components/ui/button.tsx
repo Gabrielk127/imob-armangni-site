@@ -4,12 +4,12 @@ export type ButtonVariant = 'primary' | 'accent' | 'outline' | 'outline-light' |
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex select-none items-center justify-center gap-2.5 rounded-card font-sans font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex select-none items-center justify-center gap-2.5 rounded-full font-sans font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-night-950 text-white hover:bg-night-700',
-  accent: 'bg-brand-500 text-night-950 hover:bg-brand-300',
-  outline: 'border border-night-950/80 text-night-950 hover:bg-night-950 hover:text-white',
+  accent: 'bg-gradient-gold text-night-950 shadow-gold border border-white/20 hover:brightness-105',
+  outline: 'border border-night-950/20 text-night-950 hover:border-brand-700 hover:text-brand-800',
   'outline-light': 'border border-white/50 text-white hover:border-white hover:bg-white hover:text-night-950',
   ghost: 'text-night-950 hover:bg-surface',
   whatsapp: 'bg-[#1fae55] text-white hover:bg-[#178f45]',

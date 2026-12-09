@@ -93,10 +93,10 @@ export function HomeBannersCarousel() {
   }
 
   return (
-    <section className="bg-white py-12 overflow-hidden">
+    <section className="overflow-hidden bg-paper pb-8">
       <div className="container-page">
         <div
-          className="relative h-[360px] sm:h-[420px] lg:h-[460px] w-full overflow-hidden rounded-card bg-night-950"
+          className="relative h-[360px] sm:h-[420px] lg:h-[460px] w-full overflow-hidden rounded-[2rem] bg-night-950 shadow-[var(--shadow-float)]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -131,7 +131,7 @@ export function HomeBannersCarousel() {
               {/* Conteúdo do Banner */}
               <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 lg:p-14">
                 <div className="max-w-2xl space-y-3.5">
-                  <h3 className="font-display text-head font-light leading-tight text-white">
+                  <h3 className="font-display text-head leading-tight text-white">
                     {currentSlide.title}
                   </h3>
 
@@ -179,7 +179,7 @@ export function HomeBannersCarousel() {
               type="button"
               onClick={handlePrev}
               aria-label="Slide anterior"
-              className="grid h-11 w-11 place-items-center rounded-card border border-white/20 bg-night-950/70 text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-night-950"
+              className="grid h-11 w-11 place-items-center rounded-full glass text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-night-950"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -187,7 +187,7 @@ export function HomeBannersCarousel() {
               type="button"
               onClick={handleNext}
               aria-label="Próximo slide"
-              className="grid h-11 w-11 place-items-center rounded-card border border-white/20 bg-night-950/70 text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-night-950"
+              className="grid h-11 w-11 place-items-center rounded-full glass text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-night-950"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

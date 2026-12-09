@@ -246,17 +246,17 @@ export function PropertyDetails() {
               </div>
 
               {/* Barra de Especificações */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-card bg-white p-5 shadow-[var(--shadow-card)]">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-card bg-white p-4 sm:p-5 shadow-[var(--shadow-card)]">
                 {stats.map(({ icon: Icon, value, label }) => (
-                  <div key={label} className="flex items-center gap-3 p-1">
-                    <span className="grid h-11 w-11 place-items-center rounded-card bg-surface text-ink shrink-0">
+                  <div key={label} className="flex min-w-0 items-center gap-2.5 p-1 sm:gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-card bg-surface text-ink shrink-0 sm:h-11 sm:w-11">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-sans text-lead font-semibold leading-tight text-ink">
                         {value}
                       </p>
-                      <p className="text-small text-muted">{label}</p>
+                      <p className="text-small text-muted break-words">{label}</p>
                     </div>
                   </div>
                 ))}
@@ -293,6 +293,7 @@ export function PropertyDetails() {
               )}
 
               {/* Características Privativas */}
+              {property.features.length > 0 && (
               <div className="rounded-card bg-white p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-4">
                 <h2 className="font-display text-2xl font-light text-ink">
                   Características do imóvel
@@ -308,6 +309,7 @@ export function PropertyDetails() {
                   ))}
                 </ul>
               </div>
+              )}
 
               {/* Infraestrutura do Condomínio (se houver) */}
               {property.condoFeatures && property.condoFeatures.length > 0 && (
@@ -380,10 +382,10 @@ export function PropertyDetails() {
                     Valor do imóvel
                   </span>
                   <p
-                    className={`mt-1 font-sans tracking-tight text-ink ${
+                    className={`mt-1 font-display tracking-tight text-ink ${
                       !property.price || property.price <= 0
                         ? 'text-lead italic text-muted'
-                        : 'text-head font-semibold'
+                        : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
                     }`}
                   >
                     {formatPrice(property)}
@@ -457,10 +459,11 @@ export function PropertyDetails() {
 
       {/* Carrossel de Imóveis Recomendados */}
       {recommended.length > 0 && (
-        <section className="mt-16 bg-night-950 py-16 text-white">
+        <section className="mt-16 bg-gradient-night py-16 text-white">
           <div className="container-page space-y-8">
             <SectionHeading
               dark
+              className="[&_.eyebrow]:text-brand-300 [&_p]:text-white/80"
               category="Oportunidades Semelhantes"
               title="Imóveis Recomendados"
               description="Outras opções selecionadas que correspondem ao perfil deste imóvel."
