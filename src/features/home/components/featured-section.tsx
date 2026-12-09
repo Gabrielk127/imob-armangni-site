@@ -6,7 +6,6 @@ import { PropertyCarousel } from '@/components/property-carousel'
 import { SectionHeading } from '@/components/section-heading'
 import { Skeleton } from '@/components/ui/skeleton'
 import { buttonClass } from '@/components/ui/button'
-import { properties as mockProperties } from '@/data/properties'
 
 function CarouselSkeleton() {
   return (
@@ -35,9 +34,7 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const featuredProperties =
-    featuredData?.data && featuredData.data.length > 0
-      ? featuredData.data
-      : mockProperties.filter((p) => p.featured)
+    featuredData?.data ?? []
 
   // 2. Carrossel: Casas em condomínio
   const { data: housesData, isPending: isHousesPending } = usePropertiesList({
@@ -47,13 +44,7 @@ export function FeaturedSection() {
   })
   const condoHouseProperties = (() => {
     const list =
-      housesData?.data && housesData.data.length > 0
-        ? housesData.data
-        : mockProperties.filter(
-            (p) =>
-              p.type === 'Casa em Condomínio' ||
-              p.title?.toLowerCase().includes('casa')
-          )
+      housesData?.data ?? []
 
     // Prioriza casas que possuem condomínio cadastrado ou menção a condomínio
     const withCondo = list.filter(
@@ -76,11 +67,7 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const apartmentProperties =
-    apartmentsData?.data && apartmentsData.data.length > 0
-      ? apartmentsData.data
-      : mockProperties.filter(
-          (p) => p.type === 'Apartamento' || p.type === 'Cobertura'
-        )
+    apartmentsData?.data ?? []
 
   // 4. Carrossel: Sobrados
   const { data: sobradosData, isPending: isSobradosPending } = usePropertiesList({
@@ -89,9 +76,7 @@ export function FeaturedSection() {
     sortBy: 'relevance',
   })
   const sobradoProperties =
-    sobradosData?.data && sobradosData.data.length > 0
-      ? sobradosData.data
-      : mockProperties.filter((p) => p.type === 'Sobrado')
+    sobradosData?.data ?? []
 
   return (
     <div id="imoveis" className="space-y-20 bg-paper py-16 sm:space-y-28 sm:py-24 md:py-32">
