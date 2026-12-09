@@ -50,6 +50,9 @@ export function Listings() {
   const [page, setPage] = useState(1)
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
 
+  // `params` é recriado a cada render; a string serve de chave estável.
+  const paramsKey = params.toString()
+
   const currentFilters: FilterState = useMemo(
     () => ({
       purpose: params.get('finalidade') ?? undefined,
@@ -64,14 +67,15 @@ export function Listings() {
       minParking: params.get('vagas') ?? undefined,
       isFeatured: params.get('destaque') === 'true' ? true : undefined,
     }),
-    [params]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [paramsKey]
   )
 
   const query = params.get('q') ?? ''
 
   useEffect(() => {
     setPage(1)
-  }, [params, sort])
+  }, [paramsKey, sort])
 
   // O select do site guarda o nome do tipo; a API filtra por id.
   const { data: propertyTypes = [] } = usePropertyTypes()
@@ -191,43 +195,54 @@ export function Listings() {
             {/* Conteúdo Principal (Barra de ferramentas + Grid) */}
             <main className="flex-1 min-w-0 space-y-6">
               {/* Barra de Ferramentas Superior */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-card bg-white p-3 shadow-[var(--shadow-card)]">
-                <label className="flex w-full sm:flex-1 items-center gap-3 rounded-card bg-surface/60 px-3.5 py-2.5">
+              <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-2.5 shadow-soft sm:flex-row sm:items-center">
+                <form
+                  className="flex h-12 w-full items-center gap-2 rounded-full bg-surface/70 pl-4 pr-1.5 transition-shadow focus-within:ring-2 focus-within:ring-brand-200 sm:flex-1"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    const value = String(new FormData(event.currentTarget).get('q') ?? '').trim()
+                    const next = new URLSearchParams(params)
+                    if (value) next.set('q', value)
+                    else next.delete('q')
+                    setParams(next)
+                  }}
+                >
                   <Search className="h-4 w-4 shrink-0 text-muted" />
                   <input
-                    defaultValue={params.get('q') ?? ''}
-                    key={params.get('q') ?? ''}
-                    placeholder="Bairro, cidade, empreendimento, código..."
-                    className="w-full bg-transparent text-body text-ink outline-none placeholder:text-muted"
-                    onKeyDown={(event) => {
-                      if (event.key !== 'Enter') return
-                      const value = (event.target as HTMLInputElement).value.trim()
-                      const next = new URLSearchParams(params)
-                      if (value) next.set('q', value)
-                      else next.delete('q')
-                      setParams(next)
-                    }}
+                    name="q"
+                    type="search"
+                    enterKeyHint="search"
+                    defaultValue={query}
+                    key={query}
+                    placeholder="Bairro ou código"
+                    className="min-w-0 flex-1 bg-transparent text-small text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
                   />
-                </label>
+                  <button
+                    type="submit"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-night-950 px-4 text-[13px] font-medium text-white transition-colors hover:bg-night-800"
+                  >
+                    Buscar
+                  </button>
+                </form>
 
-                <div className="flex items-center gap-3 justify-between sm:justify-start">
+                <div className="flex items-center gap-2.5 sm:justify-start">
                   {/* Botão de Filtros no Mobile */}
                   <button
                     type="button"
                     onClick={() => setIsMobileFilterOpen(true)}
-                    className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-card bg-brand-500 px-4 py-2.5 text-small font-semibold tracking-wide text-night-950 transition-colors hover:bg-brand-400 lg:hidden"
+                    className="flex h-11 min-w-0 basis-1/2 items-center justify-center gap-2 rounded-full bg-gradient-gold px-5 text-small font-semibold text-night-950 shadow-gold sm:flex-none lg:hidden"
                   >
                     <SlidersHorizontal className="h-4 w-4" />
                     <span>Filtros {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
                   </button>
 
                   {/* Ordenação */}
-                  <label className="relative flex-1 sm:flex-none flex items-center justify-between rounded-card bg-surface/60">
+                  <label className="relative flex h-11 min-w-0 basis-1/2 items-center justify-between rounded-full bg-surface/70 sm:basis-auto">
                     <span className="sr-only">Ordenar imóveis por</span>
                     <select
                       value={sort}
                       onChange={(event) => setSort(event.target.value as SortKey)}
-                      className="w-full sm:w-auto appearance-none bg-transparent py-2.5 pl-3.5 pr-8 text-small font-medium text-ink outline-none cursor-pointer"
+                      className="h-full w-full sm:w-auto appearance-none bg-transparent pl-4 pr-9 text-[13px] sm:text-small font-medium text-ink outline-none cursor-pointer"
                     >
                       {Object.entries(sortLabels).map(([value, label]) => (
                         <option key={value} value={value} className="text-ink">
@@ -235,78 +250,102 @@ export function Listings() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-muted" />
+                    <ChevronDown className="pointer-events-none absolute right-3.5 h-4 w-4 text-muted" />
                   </label>
                 </div>
               </div>
 
               {/* Tags de Filtros Ativos */}
               {activeFiltersCount > 0 && (
-                <div className="flex flex-wrap items-center gap-2 rounded-card bg-white p-3 shadow-xs">
+                <div className="flex flex-wrap items-center gap-2 px-1">
                   <span className="text-small font-medium text-muted">
                     Filtros ativos:
                   </span>
                   {currentFilters.purpose && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.purpose === 'venda' ? 'Comprar' : 'Alugar'}
                       <button type="button" onClick={() => removeFilterKey('finalidade')} aria-label="Remover filtro de finalidade">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.type && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.type}
                       <button type="button" onClick={() => removeFilterKey('tipo')} aria-label="Remover filtro de tipo">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.neighborhood && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.neighborhood}
                       <button type="button" onClick={() => removeFilterKey('bairro')} aria-label="Remover filtro de bairro">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.minBedrooms && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.minBedrooms}+ quartos
                       <button type="button" onClick={() => removeFilterKey('quartos')} aria-label="Remover filtro de quartos">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.minSuites && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.minSuites}+ suítes
                       <button type="button" onClick={() => removeFilterKey('suites')} aria-label="Remover filtro de suítes">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.minParking && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       {currentFilters.minParking}+ vagas
                       <button type="button" onClick={() => removeFilterKey('vagas')} aria-label="Remover filtro de vagas">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.minPrice && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       Mín: R$ {Number(currentFilters.minPrice).toLocaleString('pt-BR')}
                       <button type="button" onClick={() => removeFilterKey('minPreco')} aria-label="Remover filtro de preço mínimo">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
+                      </button>
+                    </span>
+                  )}
+                  {currentFilters.minArea && (
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
+                      Mín: {Number(currentFilters.minArea).toLocaleString('pt-BR')} m²
+                      <button type="button" onClick={() => removeFilterKey('minArea')} aria-label="Remover filtro de área mínima">
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
+                      </button>
+                    </span>
+                  )}
+                  {currentFilters.maxArea && (
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
+                      Máx: {Number(currentFilters.maxArea).toLocaleString('pt-BR')} m²
+                      <button type="button" onClick={() => removeFilterKey('maxArea')} aria-label="Remover filtro de área máxima">
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
+                      </button>
+                    </span>
+                  )}
+                  {currentFilters.isFeatured && (
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
+                      Em destaque
+                      <button type="button" onClick={() => removeFilterKey('destaque')} aria-label="Remover filtro de destaque">
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
                   {currentFilters.maxPrice && (
-                    <span className="inline-flex items-center gap-1.5 rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
+                    <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-1.5 text-[13px] font-medium text-ink">
                       Máx: R$ {Number(currentFilters.maxPrice).toLocaleString('pt-BR')}
                       <button type="button" onClick={() => removeFilterKey('maxPreco')} aria-label="Remover filtro de preço máximo">
-                        <X className="h-3.5 w-3.5 text-muted hover:text-ink" />
+                        <X className="h-5 w-5 rounded-full p-0.5 text-muted hover:bg-white hover:text-ink" />
                       </button>
                     </span>
                   )}
