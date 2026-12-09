@@ -344,7 +344,7 @@ export function ListingsFilterSidebar({
         </div>
       </Section>
 
-      <label className="flex cursor-pointer select-none items-center justify-between gap-3 rounded-2xl bg-surface/80 px-4 py-3.5">
+      <label className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-2xl bg-surface/80 px-4 py-3.5">
         <span className="flex items-center gap-2 text-small text-ink">
           <Star className="h-4 w-4 text-brand-700" />
           Apenas destaques
