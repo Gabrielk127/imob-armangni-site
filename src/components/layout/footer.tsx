@@ -152,12 +152,12 @@ export function Footer() {
         <div className="flex flex-col gap-3 pt-8 text-small text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Armangni Negócios Imobiliários · Creci 8328-J · Todos os direitos reservados.</p>
           <a
-            href="https://techdeploy.com.br"
+            href="https://techimob.com.br"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block py-1.5 transition-colors hover:text-white"
           >
-            Desenvolvido por TechDeploy
+            Desenvolvido por TechImob
           </a>
         </div>
       </div>
