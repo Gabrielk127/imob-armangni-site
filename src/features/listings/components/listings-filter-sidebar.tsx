@@ -2,11 +2,6 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   X,
-  Filter,
-  Building2,
-  Home,
-  DollarSign,
-  Ruler,
   Star,
   RotateCcw,
   ChevronDown,
@@ -70,17 +65,51 @@ const sameFilters = (a: FilterState, b: FilterState) =>
   JSON.stringify(normalize(a), Object.keys(normalize(a)).sort()) ===
   JSON.stringify(normalize(b), Object.keys(normalize(b)).sort())
 
-function Section({ icon: Icon, title, children }: { icon: typeof Home; title: string; children: ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="space-y-3 border-t border-neutral-200/70 pt-5 first:border-t-0 first:pt-0">
-      <legend className="contents">
-        <span className="flex items-center gap-2 text-small font-medium text-ink">
-          <Icon className="h-4 w-4 text-brand-700" />
-          {title}
-        </span>
-      </legend>
+    <div className="space-y-3">
+      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">{title}</p>
       {children}
-    </fieldset>
+    </div>
+  )
+}
+
+function Segmented<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  value: T
+  onChange: (value: T) => void
+  options: { value: T; label: string }[]
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="grid gap-1 rounded-2xl bg-surface/80 p-1"
+      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+    >
+      {options.map((o) => {
+        const active = value === o.value
+        return (
+          <button
+            key={o.value || 'any'}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(o.value)}
+            className={`h-9 rounded-xl text-[13px] font-medium transition-all ${
+              active ? 'bg-white text-ink shadow-[0_1px_3px_rgb(0_0_0/0.08)]' : 'text-muted hover:text-ink'
+            }`}
+          >
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
@@ -96,12 +125,12 @@ function SelectField({
   label: string
 }) {
   return (
-    <div className="relative">
+    <label className="relative block rounded-2xl bg-surface/80 transition-shadow focus-within:ring-2 focus-within:ring-brand-200">
+      <span className="pointer-events-none absolute left-4 top-2 text-[11px] text-muted">{label}</span>
       <select
-        aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 w-full cursor-pointer appearance-none rounded-full border border-neutral-200 bg-white pl-4 pr-10 text-small font-medium text-ink outline-none transition-colors hover:border-neutral-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
+        className="h-14 w-full cursor-pointer appearance-none bg-transparent pl-4 pr-10 pt-4 text-small font-medium text-ink outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -110,88 +139,59 @@ function SelectField({
         ))}
       </select>
       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-    </div>
-  )
-}
-
-function MaskedNumber({
-  label,
-  value,
-  onChange,
-  prefix,
-  suffix,
-  placeholder,
-}: {
-  label: string
-  value?: string
-  onChange: (digits?: string) => void
-  prefix?: string
-  suffix?: string
-  placeholder: string
-}) {
-  return (
-    <label className="block">
-      <span className="mb-1.5 block text-[13px] text-muted">{label}</span>
-      <span className="flex h-11 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 transition-colors focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-200 hover:border-neutral-300">
-        {prefix && <span className="text-small text-muted">{prefix}</span>}
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder={placeholder}
-          value={formatThousands(value)}
-          onChange={(e) => onChange(onlyDigits(e.target.value) || undefined)}
-          className="min-w-0 flex-1 bg-transparent text-small font-medium text-ink outline-none placeholder:font-normal placeholder:text-neutral-400"
-        />
-        {suffix && <span className="text-small text-muted">{suffix}</span>}
-      </span>
     </label>
   )
 }
 
-function CountPicker({
-  label,
-  value,
-  onChange,
+function RangeField({
+  min,
+  max,
+  onMin,
+  onMax,
+  prefix,
+  suffix,
 }: {
-  label: string
-  value?: string
-  onChange: (value?: string) => void
+  min?: string
+  max?: string
+  onMin: (v?: string) => void
+  onMax: (v?: string) => void
+  prefix?: string
+  suffix?: string
 }) {
-  const options = [
-    { v: '', l: 'Todos' },
-    { v: '1', l: '1+' },
-    { v: '2', l: '2+' },
-    { v: '3', l: '3+' },
-    { v: '4', l: '4+' },
-  ]
+  const cell = (label: string, value: string | undefined, onChange: (v?: string) => void) => (
+    <label className="block min-w-0 flex-1 px-4 py-2">
+      <span className="block text-[11px] text-muted">{label}</span>
+      <span className="flex items-baseline gap-1">
+        {prefix && <span className="text-[13px] text-muted">{prefix}</span>}
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="Qualquer"
+          value={formatThousands(value)}
+          onChange={(e) => onChange(onlyDigits(e.target.value) || undefined)}
+          className="w-full min-w-0 bg-transparent text-small font-medium text-ink outline-none placeholder:font-normal placeholder:text-neutral-400"
+        />
+        {suffix && value && <span className="text-[13px] text-muted">{suffix}</span>}
+      </span>
+    </label>
+  )
   return (
-    <div>
-      <span className="mb-1.5 block text-[13px] text-muted">{label}</span>
-      <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label={label}>
-        {options.map((o) => {
-          const active = (value ?? '') === o.v
-          return (
-            <button
-              key={o.v || 'any'}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(o.v || undefined)}
-              className={`h-10 rounded-full border text-[13px] font-medium transition-colors ${
-                active
-                  ? 'border-night-950 bg-night-950 text-white'
-                  : 'border-neutral-200 bg-white text-muted hover:border-neutral-400 hover:text-ink'
-              }`}
-            >
-              {o.l}
-            </button>
-          )
-        })}
-      </div>
+    <div className="flex items-stretch rounded-2xl bg-surface/80 transition-shadow focus-within:ring-2 focus-within:ring-brand-200">
+      {cell('Mínimo', min, onMin)}
+      <span className="my-3 w-px bg-neutral-300/70" />
+      {cell('Máximo', max, onMax)}
     </div>
   )
 }
+
+const COUNT_OPTIONS = [
+  { value: '', label: 'Todos' },
+  { value: '1', label: '1+' },
+  { value: '2', label: '2+' },
+  { value: '3', label: '3+' },
+  { value: '4', label: '4+' },
+]
 
 export function ListingsFilterSidebar({
   currentFilters,
@@ -252,47 +252,46 @@ export function ListingsFilterSidebar({
   const activeCount = Object.keys(normalize(currentFilters)).length
 
   const form = (
-    <div className="space-y-5">
-      <Section icon={Building2} title="Finalidade">
-        <div className="grid grid-cols-3 gap-1 rounded-full bg-surface p-1">
-          {[
-            { id: '', label: 'Todas' },
-            { id: 'venda', label: 'Comprar' },
-            { id: 'aluguel', label: 'Alugar' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => update({ purpose: item.id || undefined })}
-              className={`h-9 rounded-full text-small font-medium transition-colors ${
-                (draft.purpose ?? '') === item.id
-                  ? 'bg-night-950 text-white shadow-xs'
-                  : 'text-muted hover:text-ink'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+    <div className="space-y-7">
+      <Section title="Finalidade">
+        <Segmented
+          label="Finalidade"
+          value={draft.purpose ?? ''}
+          onChange={(v) => update({ purpose: v || undefined })}
+          options={[
+            { value: '', label: 'Todas' },
+            { value: 'venda', label: 'Comprar' },
+            { value: 'aluguel', label: 'Alugar' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Imóvel">
+        <div className="space-y-2">
+          <SelectField
+            label="Tipo"
+            value={draft.type ?? ''}
+            onChange={(v) => update({ type: v || undefined })}
+            options={[{ value: '', label: 'Todos os tipos' }, ...types.map((t) => ({ value: t.name, label: t.name }))]}
+          />
+          <SelectField
+            label="Bairro"
+            value={draft.neighborhood ?? ''}
+            onChange={(v) => update({ neighborhood: v || undefined })}
+            options={[{ value: '', label: 'Todos os bairros' }, ...availableNeighborhoods.map((b) => ({ value: b, label: b }))]}
+          />
         </div>
       </Section>
 
-      <Section icon={Home} title="Tipo e localização">
-        <SelectField
-          label="Tipo de imóvel"
-          value={draft.type ?? ''}
-          onChange={(v) => update({ type: v || undefined })}
-          options={[{ value: '', label: 'Todos os tipos' }, ...types.map((t) => ({ value: t.name, label: t.name }))]}
+      <Section title="Preço">
+        <RangeField
+          prefix="R$"
+          min={draft.minPrice}
+          max={draft.maxPrice}
+          onMin={(v) => update({ minPrice: v })}
+          onMax={(v) => update({ maxPrice: v })}
         />
-        <SelectField
-          label="Bairro"
-          value={draft.neighborhood ?? ''}
-          onChange={(v) => update({ neighborhood: v || undefined })}
-          options={[{ value: '', label: 'Todos os bairros' }, ...availableNeighborhoods.map((b) => ({ value: b, label: b }))]}
-        />
-      </Section>
-
-      <Section icon={DollarSign} title="Faixa de preço">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="grid grid-cols-2 gap-1.5">
           {PRICE_PRESETS.map((p) => {
             const active = (draft.minPrice ?? '') === (p.min ?? '') && (draft.maxPrice ?? '') === (p.max ?? '')
             return (
@@ -302,10 +301,8 @@ export function ListingsFilterSidebar({
                 onClick={() =>
                   active ? update({ minPrice: undefined, maxPrice: undefined }) : update({ minPrice: p.min, maxPrice: p.max })
                 }
-                className={`h-8 rounded-full border px-3 text-[13px] font-medium transition-colors ${
-                  active
-                    ? 'border-night-950 bg-night-950 text-white'
-                    : 'border-neutral-200 bg-white text-muted hover:border-neutral-400 hover:text-ink'
+                className={`h-8 rounded-full px-3 text-[12px] font-medium transition-colors ${
+                  active ? 'bg-night-950 text-white' : 'bg-surface/80 text-muted hover:text-ink'
                 }`}
               >
                 {p.label}
@@ -313,60 +310,74 @@ export function ListingsFilterSidebar({
             )
           })}
         </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <MaskedNumber label="Mínimo" prefix="R$" placeholder="0" value={draft.minPrice} onChange={(v) => update({ minPrice: v })} />
-          <MaskedNumber label="Máximo" prefix="R$" placeholder="Sem limite" value={draft.maxPrice} onChange={(v) => update({ maxPrice: v })} />
+        {priceError && <p className="text-[12px] text-amber-700">Mínimo maior que o máximo: vamos inverter ao buscar.</p>}
+      </Section>
+
+      <Section title="Área privativa">
+        <RangeField
+          suffix="m²"
+          min={draft.minArea}
+          max={draft.maxArea}
+          onMin={(v) => update({ minArea: v })}
+          onMax={(v) => update({ maxArea: v })}
+        />
+        {areaError && <p className="text-[12px] text-amber-700">Mínima maior que a máxima: vamos inverter ao buscar.</p>}
+      </Section>
+
+      <Section title="Cômodos">
+        <div className="space-y-3">
+          {([
+            ['Dormitórios', 'minBedrooms'],
+            ['Suítes', 'minSuites'],
+            ['Vagas', 'minParking'],
+          ] as const).map(([label, key]) => (
+            <div key={key}>
+              <span className="mb-1.5 block text-[13px] text-ink">{label}</span>
+              <Segmented
+                label={label}
+                value={draft[key] ?? ''}
+                onChange={(v) => update({ [key]: v || undefined })}
+                options={COUNT_OPTIONS}
+              />
+            </div>
+          ))}
         </div>
-        {priceError && <p className="text-[13px] text-amber-700">O mínimo está maior que o máximo — vamos inverter ao buscar.</p>}
       </Section>
 
-      <Section icon={Ruler} title="Área privativa">
-        <div className="grid grid-cols-2 gap-2.5">
-          <MaskedNumber label="Mínima" suffix="m²" placeholder="0" value={draft.minArea} onChange={(v) => update({ minArea: v })} />
-          <MaskedNumber label="Máxima" suffix="m²" placeholder="Sem limite" value={draft.maxArea} onChange={(v) => update({ maxArea: v })} />
-        </div>
-        {areaError && <p className="text-[13px] text-amber-700">A mínima está maior que a máxima — vamos inverter ao buscar.</p>}
-      </Section>
-
-      <Section icon={Building2} title="Cômodos">
-        <CountPicker label="Dormitórios" value={draft.minBedrooms} onChange={(v) => update({ minBedrooms: v })} />
-        <CountPicker label="Suítes" value={draft.minSuites} onChange={(v) => update({ minSuites: v })} />
-        <CountPicker label="Vagas de garagem" value={draft.minParking} onChange={(v) => update({ minParking: v })} />
-      </Section>
-
-      <Section icon={Star} title="Outros">
-        <label className="flex cursor-pointer select-none items-center justify-between gap-3">
-          <span className="text-small text-ink">Apenas imóveis em destaque</span>
-          <input
-            type="checkbox"
-            checked={draft.isFeatured ?? false}
-            onChange={(e) => update({ isFeatured: e.target.checked || undefined })}
-            className="peer sr-only"
-          />
-          <span className="relative h-6 w-11 shrink-0 rounded-full bg-neutral-200 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-night-950 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300" />
-        </label>
-      </Section>
+      <label className="flex cursor-pointer select-none items-center justify-between gap-3 rounded-2xl bg-surface/80 px-4 py-3.5">
+        <span className="flex items-center gap-2 text-small text-ink">
+          <Star className="h-4 w-4 text-brand-700" />
+          Apenas destaques
+        </span>
+        <input
+          type="checkbox"
+          checked={draft.isFeatured ?? false}
+          onChange={(e) => update({ isFeatured: e.target.checked || undefined })}
+          className="peer sr-only"
+        />
+        <span className="relative h-6 w-11 shrink-0 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-night-950 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300" />
+      </label>
     </div>
   )
 
   const footer = (
-    <div className="flex gap-2.5">
+    <div className="flex items-center gap-3">
       <button
         type="button"
         onClick={clear}
-        className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-neutral-200 px-5 text-small font-medium text-muted transition-colors hover:border-neutral-400 hover:text-ink"
+        className="inline-flex h-12 items-center gap-1.5 px-2 text-small font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
       >
         <RotateCcw className="h-4 w-4" />
         Limpar
       </button>
       <button
         type="submit"
-        className="relative inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-gold text-small font-semibold text-night-950 shadow-gold transition-transform hover:-translate-y-0.5 active:translate-y-0"
+        className="relative inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-night-950 text-small font-medium text-white transition-all hover:bg-night-800"
       >
         <Search className="h-4 w-4" />
         Buscar imóveis
         {dirty && (
-          <span className="absolute right-3 top-2.5 h-2 w-2 rounded-full bg-night-950" aria-label="Há filtros não aplicados" />
+          <span className="absolute right-4 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-brand-300" aria-label="Há filtros não aplicados" />
         )}
       </button>
     </div>
@@ -374,9 +385,6 @@ export function ListingsFilterSidebar({
 
   const header = (
     <div className="flex items-center gap-2.5">
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-surface text-ink">
-        <Filter className="h-4 w-4" />
-      </span>
       <h3 className="font-display text-xl font-medium text-ink">Filtros</h3>
       {activeCount > 0 && (
         <span className="grid h-6 min-w-6 place-items-center rounded-full bg-night-950 px-1.5 text-[12px] font-semibold text-white">
@@ -391,11 +399,11 @@ export function ListingsFilterSidebar({
       {(mode === 'desktop' || mode === 'both') && (
         <form
           onSubmit={apply}
-          className="flex max-h-[calc(100svh-7.5rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-soft"
+          className="flex max-h-[calc(100svh-7.5rem)] flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-soft"
         >
-          <div className="border-b border-neutral-200/70 px-5 py-4">{header}</div>
-          <div className="flex-1 overflow-y-auto px-5 py-5">{form}</div>
-          <div className="border-t border-neutral-200/70 bg-white p-4">{footer}</div>
+          <div className="px-6 pb-2 pt-6">{header}</div>
+          <div className="flex-1 overflow-y-auto px-6 py-5">{form}</div>
+          <div className="border-t border-neutral-200/60 bg-white px-6 py-4">{footer}</div>
         </form>
       )}
 

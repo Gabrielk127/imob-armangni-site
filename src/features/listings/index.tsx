@@ -184,7 +184,7 @@ export function Listings() {
         <div className="container-page">
           <div className="flex flex-col lg:flex-row lg:items-start lg:gap-8">
             {/* Sidebar Lateral no Desktop */}
-            <aside className="hidden lg:block lg:w-72 xl:w-80 lg:shrink-0 sticky lg:top-24">
+            <aside className="hidden lg:block lg:w-[330px] xl:w-[350px] lg:shrink-0 sticky lg:top-24">
               <ListingsFilterSidebar
                 mode="desktop"
                 currentFilters={currentFilters}
