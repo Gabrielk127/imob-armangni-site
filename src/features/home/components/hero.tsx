@@ -5,7 +5,7 @@ import { fadeUp, spring, staggerContainer } from '@/lib/motion'
 
 export function Hero() {
   return (
-    <section id="topo" className="relative z-10 min-h-[92vh] w-full bg-night-950">
+    <section id="topo" className="relative z-10 min-h-svh w-full bg-night-950">
       <div className="absolute inset-0 overflow-hidden">
         <img
           src="/images/hero.jpg"
@@ -21,7 +21,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(10_10_11/0.35)_100%)]" />
       </div>
 
-      <div className="container-page relative z-10 flex flex-col items-center pb-14 pt-28 text-center sm:pb-20 sm:pt-36 md:pb-28 md:pt-44">
+      <div className="container-page relative z-10 flex min-h-svh flex-col items-center justify-center pb-12 pt-24 text-center sm:pb-16 sm:pt-28">
         <motion.div variants={staggerContainer} initial="hidden" animate="show" className="max-w-3xl">
           <motion.span
             variants={fadeUp}
