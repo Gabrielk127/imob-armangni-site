@@ -8,11 +8,11 @@ export function Hero() {
     <section id="topo" className="relative z-10 min-h-svh w-full bg-night-950">
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="/images/hero.jpg"
-          srcSet="/images/hero-1000.jpg 1000w, /images/hero.jpg 2000w"
+          src="/images/hero-jardim.webp"
+          srcSet="/images/hero-jardim-1000.jpg 1000w, /images/hero-jardim.webp 1536w"
           sizes="100vw"
-          alt="Casa de alto padrão com piscina de borda infinita ao pôr do sol"
-          className="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center"
+          alt="Casa contemporânea de concreto com sala aberta para o jardim e espelho d’água com carpas"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_center] sm:object-center"
           fetchPriority="high"
           decoding="async"
         />

@@ -21,6 +21,9 @@ import { WHATSAPP, SOCIAL_LINKS } from '@/data/properties'
 import { usePropertiesList } from '@/hooks/use-properties-list'
 import { usePropertyDetails } from '@/hooks/use-property-details'
 import { formatArea, formatPrice } from '@/lib/format'
+import { areaLabel, countRange, hasStartingPrice, isMultiUnit, unitName } from '@/lib/units'
+import type { PropertyUnit } from '@/data/properties'
+import { UnitsTable } from './components/units-table'
 import { PropertyCarousel } from '@/components/property-carousel'
 import { SectionHeading } from '@/components/section-heading'
 import { VideoSection } from '@/components/video-section'
@@ -31,6 +34,7 @@ export function PropertyDetails() {
   const { data: property, isPending } = usePropertyDetails(code)
   const { data: related } = usePropertiesList({ limit: 8, sortBy: 'relevance' })
   const [activeImage, setActiveImage] = useState(0)
+  const [activeUnitId, setActiveUnitId] = useState<string | null>(null)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
@@ -74,22 +78,45 @@ export function PropertyDetails() {
   if (isPending) return null
   if (!property) return <Navigate to="/imoveis" replace />
 
+  const multiUnit = isMultiUnit(property)
+  // Sem planta escolhida a página mostra as faixas; com uma, só os números dela.
+  const activeUnit = multiUnit
+    ? property.units.find((unit) => unit.id === activeUnitId)
+    : undefined
+  const view = activeUnit ? { ...property, units: [activeUnit], price: activeUnit.price } : property
+  const area = areaLabel(view)
+  const bedrooms = countRange(view, 'bedrooms')
+  const suites = countRange(view, 'suites')
+  const parking = countRange(view, 'parking')
+  const activeUnitName = activeUnit ? unitName(property, activeUnit) : null
+  const startingPrice = hasStartingPrice(view)
+
+  const selectUnit = (unit: PropertyUnit) => {
+    if (unit.id === activeUnitId) {
+      setActiveUnitId(null)
+      return
+    }
+    setActiveUnitId(unit.id)
+    if (unit.imageIndex !== undefined) setActiveImage(unit.imageIndex)
+  }
+
   const stats = [
-    { icon: Ruler, value: formatArea(property.area), label: 'Área total' },
-    property.bedrooms
-      ? { icon: BedDouble, value: `${property.bedrooms}`, label: 'Dormitório(s)' }
-      : null,
-    property.suites ? { icon: ShowerHead, value: `${property.suites}`, label: 'Suíte(s)' } : null,
-    property.parking ? { icon: Car, value: `${property.parking}`, label: 'Vagas' } : null,
+    area ? { icon: Ruler, value: area, label: 'Área' } : null,
+    bedrooms ? { icon: BedDouble, value: bedrooms, label: 'Quartos' } : null,
+    suites ? { icon: ShowerHead, value: suites, label: 'Suítes' } : null,
+    parking ? { icon: Car, value: parking, label: 'Vagas' } : null,
   ].filter(Boolean) as { icon: typeof Ruler; value: string; label: string }[]
 
   const recommended = (related?.data ?? [])
     .filter((item) => item.code !== property.code)
     .slice(0, 6)
 
-  const whatsappHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-    `Olá! Tenho interesse no imóvel ${property.title} (Ref ${property.code}) - ${property.subtitle}.`
-  )}`
+  const whatsappFor = (unit?: PropertyUnit) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+      `Olá! Tenho interesse no imóvel ${property.title} (Ref ${property.code}) - ${property.subtitle}.` +
+        (unit ? ` Opção: ${unitName(property, unit)}, ${formatArea(unit.area)}.` : '')
+    )}`
+  const whatsappHref = whatsappFor(activeUnit)
 
   const mapQuery = encodeURIComponent(
     property.address ? `${property.address}, Brasil` : `${property.neighborhood}, ${property.city}, Brasil`
@@ -120,7 +147,7 @@ export function PropertyDetails() {
           {/* Título & Badges */}
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-head font-light leading-[1.08] tracking-tight text-ink">
-              {property.title} {property.suites ? `com ${property.suites} suítes` : ''}
+              {property.title} {!multiUnit && property.suites ? `com ${property.suites} ${property.suites === 1 ? 'suíte' : 'suítes'}` : ''}
             </h1>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-card bg-night-950 px-3 py-1 text-small font-semibold tracking-wide text-white">
@@ -262,6 +289,15 @@ export function PropertyDetails() {
                 ))}
               </div>
 
+              {multiUnit && (
+                <UnitsTable
+                  property={property}
+                  activeUnitId={activeUnit?.id ?? null}
+                  onSelect={selectUnit}
+                  whatsappHref={whatsappFor}
+                />
+              )}
+
               {/* Descrição do Imóvel */}
               <div className="rounded-card bg-white p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-4">
                 <h2 className="font-display text-2xl font-light text-ink">
@@ -379,17 +415,40 @@ export function PropertyDetails() {
               <div className="rounded-card bg-white p-6 sm:p-7 shadow-[var(--shadow-card)] space-y-6">
                 <div>
                   <span className="text-small font-medium text-brand-800">
-                    Valor do imóvel
+                    {activeUnitName
+                      ? `Valor · ${activeUnitName}`
+                      : startingPrice
+                        ? 'A partir de'
+                        : 'Valor do imóvel'}
                   </span>
                   <p
                     className={`mt-1 font-display tracking-tight text-ink ${
-                      !property.price || property.price <= 0
+                      !view.price || view.price <= 0
                         ? 'text-lead italic text-muted'
                         : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
                     }`}
                   >
-                    {formatPrice(property)}
+                    {formatPrice(view)}
                   </p>
+                  {multiUnit && (
+                    <p className="mt-2 text-small text-muted">
+                      {area}
+                      {' · '}
+                      {activeUnit ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveUnitId(null)}
+                          className="py-1 underline underline-offset-4 hover:text-ink"
+                        >
+                          ver todas
+                        </button>
+                      ) : (
+                        <a href="#unidades" className="inline-block py-1 underline underline-offset-4 hover:text-ink">
+                          comparar {property.units.length} opções
+                        </a>
+                      )}
+                    </p>
+                  )}
                   {property.condoFee && (
                     <p className="mt-1 text-small text-muted">
                       Condomínio: {formatPrice({ price: property.condoFee })}
@@ -572,10 +631,11 @@ export function PropertyDetails() {
       <div className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-between gap-3 border-t border-night-950/10 bg-white/95 px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-md pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium text-brand-800">
-            {property.title} · {property.type}
+            {multiUnit ? `${activeUnitName ?? property.title} · ${area}` : `${property.title} · ${property.type}`}
           </p>
           <p className="truncate font-sans text-base font-bold tracking-tight text-ink sm:text-lg">
-            {formatPrice(property)}
+            {startingPrice && <span className="text-xs font-medium text-muted">a partir de </span>}
+            {formatPrice(view)}
           </p>
         </div>
         <a

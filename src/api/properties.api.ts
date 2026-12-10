@@ -1,5 +1,5 @@
 import { getJson } from '@/lib/http'
-import type { Property, Purpose } from '@/data/properties'
+import type { Property, PropertyUnit, Purpose } from '@/data/properties'
 
 /** Formato devolvido por `/public/properties`. */
 interface PublicAddress {
@@ -98,15 +98,31 @@ function toPurpose(purpose: PublicPropertyListItem['purpose']): Purpose {
   return purpose === 'RENT' ? 'aluguel' : 'venda'
 }
 
-/** Unidade que representa o imóvel na vitrine — a primeira cadastrada. */
-function mainUnit(units: PublicUnit[]): PublicUnit | undefined {
-  return units[0]
-}
-
-function priceOf(unit?: PublicUnit): number | null {
-  const price = unit?.salePrice || unit?.rentPrice || null
+function priceOf(unit: PublicUnit): number | null {
+  const price = unit.salePrice || unit.rentPrice || null
   if (!price || price <= 0) return null
   return price
+}
+
+/** A API não garante ordem, então o site ordena por área (e valor no empate). */
+function toUnits(
+  units: PublicUnit[],
+  imageIndexes: Map<string, number>
+): PropertyUnit[] {
+  return units
+    .map((unit) => ({
+      id: unit.id,
+      price: priceOf(unit),
+      area: unit.builtArea || unit.totalArea || 0,
+      builtArea: unit.builtArea ?? undefined,
+      totalArea: unit.totalArea ?? undefined,
+      bedrooms: unit.bedrooms ?? undefined,
+      suites: unit.suites ?? undefined,
+      bathrooms: unit.bathrooms ?? undefined,
+      parking: unit.parkingSpaces ?? undefined,
+      imageIndex: imageIndexes.get(unit.id),
+    }))
+    .sort((a, b) => a.area - b.area || (a.price ?? 0) - (b.price ?? 0))
 }
 
 /** Em localização aproximada a API não envia rua nem número. */
@@ -130,9 +146,14 @@ function toProperty(
     thumbnails?: string[]
     features?: string[]
     condoFeatures?: string[]
+    imageIndexes?: Map<string, number>
   } = {}
 ): Property {
-  const unit = mainUnit(item.units)
+  const units = toUnits(item.units, extra.imageIndexes ?? new Map())
+  const unit = units[0]
+  const prices = units
+    .map((u) => u.price)
+    .filter((price): price is number => price !== null)
 
   return {
     code: item.code,
@@ -145,11 +166,11 @@ function toProperty(
     neighborhood: item.address?.neighborhood ?? '',
     city: item.address?.city ?? '',
     address: addressLine(item.address),
-    price: priceOf(unit),
-    area: unit?.builtArea ?? unit?.totalArea ?? 0,
-    bedrooms: unit?.bedrooms ?? undefined,
-    suites: unit?.suites ?? undefined,
-    parking: unit?.parkingSpaces ?? undefined,
+    price: prices.length > 0 ? Math.min(...prices) : null,
+    area: unit?.area ?? 0,
+    bedrooms: unit?.bedrooms,
+    suites: unit?.suites,
+    parking: unit?.parking,
     images: extra.images ?? (item.coverImage ? [item.coverImage] : []),
     thumbnails: extra.thumbnails,
     featured: item.isFeatured,
@@ -157,6 +178,7 @@ function toProperty(
     features: extra.features ?? [],
     condoFeatures: extra.condoFeatures,
     condominium: item.condominium?.name ?? undefined,
+    units,
   }
 }
 
@@ -191,17 +213,28 @@ export const findPropertyByCode = async (
     ...detail.units.flatMap((unit) => unit.images ?? []),
   ]
 
+  // onde começam as fotos de cada unidade dentro da galeria
+  const imageIndexes = new Map<string, number>()
+  let nextIndex = detail.images.length
+  for (const unit of detail.units) {
+    const count = unit.images?.length ?? 0
+    if (count > 0) imageIndexes.set(unit.id, nextIndex)
+    nextIndex += count
+  }
+
   return toProperty(detail as unknown as PublicPropertyListItem, {
     images: all.map((image) => image.url),
     thumbnails: all.map((image) => image.thumbnailUrl ?? image.url),
+    imageIndexes,
+    // as unidades repetem atributos entre si — daí o Set
     // atributos booleanos entram só com o nome; os demais como "nome: valor"
-    features: detail.units
+    features: [...new Set(detail.units
       .flatMap((unit) => unit.features ?? [])
       .map((feature) =>
         feature.value === 'true' || feature.value === ''
           ? feature.name
           : `${feature.name}: ${feature.value}`
-      ),
+      ))],
     condoFeatures: detail.condominium?.amenities.map(
       (amenity) => amenity.name
     ),

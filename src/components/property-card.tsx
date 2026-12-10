@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
   BedDouble,
+  Building2,
   Car,
   ChevronLeft,
   ChevronRight,
@@ -10,7 +11,8 @@ import {
   ShowerHead,
 } from '@/components/icons'
 import type { Property } from '@/data/properties'
-import { formatArea, formatPrice } from '@/lib/format'
+import { formatPrice } from '@/lib/format'
+import { areaLabel, countRange, hasStartingPrice, isMultiUnit, unitNoun } from '@/lib/units'
 import { PhotoPlaceholder } from '@/components/photo-placeholder'
 import { usePrefetchProperty } from '@/hooks/use-prefetch-property'
 
@@ -32,11 +34,17 @@ export function PropertyCard({ property }: { property: Property }) {
     setCurrentIdx((prev) => (prev + 1) % total)
   }
 
+  // com várias unidades, cada número vira a faixa entre a menor e a maior
+  const area = areaLabel(property)
+  const bedrooms = countRange(property, 'bedrooms')
+  const suites = countRange(property, 'suites')
+  const parking = countRange(property, 'parking')
+
   const stats = [
-    { icon: Ruler, value: formatArea(property.area) },
-    property.bedrooms ? { icon: BedDouble, value: `${property.bedrooms} qtos` } : null,
-    property.suites ? { icon: ShowerHead, value: `${property.suites} suítes` } : null,
-    property.parking ? { icon: Car, value: `${property.parking} vagas` } : null,
+    area ? { icon: Ruler, value: area } : null,
+    bedrooms ? { icon: BedDouble, value: `${bedrooms} ${bedrooms === '1' ? 'qto' : 'qtos'}` } : null,
+    suites ? { icon: ShowerHead, value: `${suites} ${/^(até )?1$/.test(suites) ? 'suíte' : 'suítes'}` } : null,
+    parking ? { icon: Car, value: `${parking} ${/^(até )?1$/.test(parking) ? 'vaga' : 'vagas'}` } : null,
   ].filter(Boolean) as { icon: typeof Ruler; value: string }[]
 
   const onPreload = () => {
@@ -97,6 +105,13 @@ export function PropertyCard({ property }: { property: Property }) {
             </span>
           )}
         </div>
+
+        {isMultiUnit(property) && (
+          <span className="pointer-events-none absolute bottom-4 left-4 z-10 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-medium text-night-950">
+            <Building2 className="h-3.5 w-3.5 text-brand-700" />
+            {property.units.length} {unitNoun(property).toLowerCase()}s
+          </span>
+        )}
 
         {/* Botões do Mini-Carrossel Interno */}
         {total > 1 && (
@@ -171,6 +186,9 @@ export function PropertyCard({ property }: { property: Property }) {
             !property.price || property.price <= 0 ? 'text-xl italic text-muted' : 'text-3xl'
           }`}
         >
+          {hasStartingPrice(property) && (
+            <span className="block text-small tracking-normal text-muted">A partir de</span>
+          )}
           {formatPrice(property)}
         </p>
 
