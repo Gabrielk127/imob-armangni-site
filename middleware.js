@@ -27,12 +27,12 @@ export default async function middleware(request) {
     return
   }
 
-  const code = decodeURIComponent(match[1])
-  if (!code || code.includes('.')) {
-    return
-  }
-
   try {
+    const code = decodeURIComponent(match[1])
+    if (!code || code.includes('.')) {
+      return
+    }
+
     const endpoint = buildPublicApiUrl(
       apiUrl,
       process.env.VITE_API_ORG,
@@ -40,8 +40,12 @@ export default async function middleware(request) {
     )
 
     const [templateRes, detailRes] = await Promise.all([
-      fetch(new URL('/index.html', url.origin)),
-      fetch(endpoint),
+      fetch(new URL('/index.html', url.origin), {
+        signal: AbortSignal.timeout(2000),
+      }),
+      fetch(endpoint, {
+        signal: AbortSignal.timeout(2000),
+      }),
     ])
 
     if (!templateRes.ok || !detailRes.ok) {

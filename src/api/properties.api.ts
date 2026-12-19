@@ -109,19 +109,25 @@ function positiveOrNull(value: number | null | undefined): number | null {
   return value && value > 0 ? value : null
 }
 
-function priceOf(unit: PublicUnit): number | null {
+function priceOf(
+  unit: PublicUnit,
+  purpose: PublicPropertyListItem['purpose']
+): number | null {
+  if (purpose === 'RENT') return positiveOrNull(unit.rentPrice)
+  if (purpose === 'SALE') return positiveOrNull(unit.salePrice)
   return positiveOrNull(unit.salePrice) ?? positiveOrNull(unit.rentPrice)
 }
 
 /** A API não garante ordem, então o site ordena por área (e valor no empate). */
 function toUnits(
   units: PublicUnit[],
+  purpose: PublicPropertyListItem['purpose'],
   imageIndexes: Map<string, number>
 ): PropertyUnit[] {
   return units
     .map((unit) => ({
       id: unit.id,
-      price: priceOf(unit),
+      price: priceOf(unit, purpose),
       salePrice: positiveOrNull(unit.salePrice),
       rentPrice: positiveOrNull(unit.rentPrice),
       condoFee: positiveOrNull(unit.condoFee),
@@ -161,7 +167,7 @@ function toProperty(
     imageIndexes?: Map<string, number>
   } = {}
 ): Property {
-  const units = toUnits(item.units, extra.imageIndexes ?? new Map())
+  const units = toUnits(item.units, item.purpose, extra.imageIndexes ?? new Map())
   const unit = units[0]
   const prices = units
     .map((u) => u.price)

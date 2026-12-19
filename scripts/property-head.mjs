@@ -56,8 +56,13 @@ export function renderPropertyHead(template, property, detail, siteUrl = '') {
       : '',
   ].filter(Boolean)
 
-  return template.replace(
+  const cleaned = template.replace(
+    /<meta\s+name=["']description["'][^>]*>\s*/gi,
+    ''
+  )
+
+  return cleaned.replace(
     /<title>[\s\S]*?<\/title>/,
-    `<title>${attr(title)}</title>\n    ${tags.join('\n    ')}`
+    () => `<title>${attr(title)}</title>\n    ${tags.join('\n    ')}`
   )
 }

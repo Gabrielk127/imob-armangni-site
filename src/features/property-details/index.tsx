@@ -445,7 +445,7 @@ export function PropertyDetails() {
                               : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
                           }`}
                         >
-                          {formatPrice({ price: salePrice ?? view.price, purpose: 'venda' })}
+                          {formatPrice({ price: salePrice, purpose: 'venda' })}
                         </p>
                       </div>
                       <div>
