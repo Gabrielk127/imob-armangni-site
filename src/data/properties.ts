@@ -12,6 +12,9 @@ export type PropertyType =
 export interface PropertyUnit {
   id: string
   price: number | null
+  salePrice?: number | null
+  rentPrice?: number | null
+  condoFee?: number | null
   area: number
   builtArea?: number
   totalArea?: number
@@ -29,12 +32,15 @@ export interface Property {
   subtitle: string
   description: string[]
   purpose: Purpose
+  purposes?: Purpose[]
   type: PropertyType
   neighborhood: string
   city: string
   address: string
   /** Em anúncio com várias unidades, o menor valor entre elas. */
   price: number | null
+  salePrice?: number | null
+  rentPrice?: number | null
   condoFee?: number
   area: number
   bedrooms?: number

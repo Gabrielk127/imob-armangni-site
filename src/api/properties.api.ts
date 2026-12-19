@@ -19,6 +19,7 @@ interface PublicUnit {
   id: string
   salePrice: number | null
   rentPrice: number | null
+  condoFee?: number | null
   builtArea: number | null
   totalArea: number | null
   bedrooms: number | null
@@ -36,6 +37,7 @@ interface PublicPropertyListItem {
   description: string | null
   videoUrl?: string | null
   purpose: 'SALE' | 'RENT' | 'SALE_AND_RENT'
+  condoFee?: number | null
   isFeatured: boolean
   type: { id: string; name: string } | null
   condominium: { id: string; name: string } | null
@@ -98,21 +100,37 @@ function toPurpose(purpose: PublicPropertyListItem['purpose']): Purpose {
   return purpose === 'RENT' ? 'aluguel' : 'venda'
 }
 
-function priceOf(unit: PublicUnit): number | null {
-  const price = unit.salePrice || unit.rentPrice || null
-  if (!price || price <= 0) return null
-  return price
+function toPurposes(purpose: PublicPropertyListItem['purpose']): Purpose[] {
+  if (purpose === 'SALE_AND_RENT') return ['venda', 'aluguel']
+  return [toPurpose(purpose)]
+}
+
+function positiveOrNull(value: number | null | undefined): number | null {
+  return value && value > 0 ? value : null
+}
+
+function priceOf(
+  unit: PublicUnit,
+  purpose: PublicPropertyListItem['purpose']
+): number | null {
+  if (purpose === 'RENT') return positiveOrNull(unit.rentPrice)
+  if (purpose === 'SALE') return positiveOrNull(unit.salePrice)
+  return positiveOrNull(unit.salePrice) ?? positiveOrNull(unit.rentPrice)
 }
 
 /** A API não garante ordem, então o site ordena por área (e valor no empate). */
 function toUnits(
   units: PublicUnit[],
+  purpose: PublicPropertyListItem['purpose'],
   imageIndexes: Map<string, number>
 ): PropertyUnit[] {
   return units
     .map((unit) => ({
       id: unit.id,
-      price: priceOf(unit),
+      price: priceOf(unit, purpose),
+      salePrice: positiveOrNull(unit.salePrice),
+      rentPrice: positiveOrNull(unit.rentPrice),
+      condoFee: positiveOrNull(unit.condoFee),
       area: unit.builtArea || unit.totalArea || 0,
       builtArea: unit.builtArea ?? undefined,
       totalArea: unit.totalArea ?? undefined,
@@ -149,11 +167,21 @@ function toProperty(
     imageIndexes?: Map<string, number>
   } = {}
 ): Property {
-  const units = toUnits(item.units, extra.imageIndexes ?? new Map())
+  const units = toUnits(item.units, item.purpose, extra.imageIndexes ?? new Map())
   const unit = units[0]
   const prices = units
     .map((u) => u.price)
     .filter((price): price is number => price !== null)
+  const salePrices = units
+    .map((u) => u.salePrice)
+    .filter((price): price is number => price != null)
+  const rentPrices = units
+    .map((u) => u.rentPrice)
+    .filter((price): price is number => price != null)
+  const condoFees = units
+    .map((u) => u.condoFee)
+    .filter((fee): fee is number => fee != null)
+  const itemCondoFee = positiveOrNull(item.condoFee)
 
   return {
     code: item.code,
@@ -162,11 +190,18 @@ function toProperty(
     subtitle: item.title,
     description: toParagraphs(item.description),
     purpose: toPurpose(item.purpose),
+    purposes: toPurposes(item.purpose),
     type: (item.type?.name ?? '') as Property['type'],
     neighborhood: item.address?.neighborhood ?? '',
     city: item.address?.city ?? '',
     address: addressLine(item.address),
     price: prices.length > 0 ? Math.min(...prices) : null,
+    salePrice: salePrices.length > 0 ? Math.min(...salePrices) : null,
+    rentPrice: rentPrices.length > 0 ? Math.min(...rentPrices) : null,
+    condoFee:
+      condoFees.length > 0
+        ? Math.min(...condoFees)
+        : (itemCondoFee ?? undefined),
     area: unit?.area ?? 0,
     bedrooms: unit?.bedrooms,
     suites: unit?.suites,
