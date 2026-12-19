@@ -90,6 +90,12 @@ export function PropertyDetails() {
   const parking = countRange(view, 'parking')
   const activeUnitName = activeUnit ? unitName(property, activeUnit) : null
   const startingPrice = hasStartingPrice(view)
+  const headline = property.subtitle || property.title
+  const purposes = property.purposes ?? [property.purpose]
+  const isSaleAndRent = purposes.includes('venda') && purposes.includes('aluguel')
+  const salePrice = activeUnit ? activeUnit.salePrice : property.salePrice
+  const rentPrice = activeUnit ? activeUnit.rentPrice : property.rentPrice
+  const condoFee = activeUnit?.condoFee ?? property.condoFee
 
   const selectUnit = (unit: PropertyUnit) => {
     if (unit.id === activeUnitId) {
@@ -140,22 +146,27 @@ export function PropertyDetails() {
             </Link>
             <span>/</span>
             <span className="truncate max-w-[220px] sm:max-w-md font-medium text-ink">
-              {property.title}
+              {headline}
             </span>
           </nav>
 
           {/* Título & Badges */}
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-head font-light leading-[1.08] tracking-tight text-ink">
-              {property.title} {!multiUnit && property.suites ? `com ${property.suites} ${property.suites === 1 ? 'suíte' : 'suítes'}` : ''}
+              {headline}
             </h1>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-card bg-night-950 px-3 py-1 text-small font-semibold tracking-wide text-white">
                 Cód. {property.code}
               </span>
-              <span className="rounded-card bg-brand-500 px-3 py-1 text-small font-semibold tracking-wide text-night-950">
-                {property.purpose === 'aluguel' ? 'Alugar' : 'Comprar'}
-              </span>
+              {purposes.map((purpose) => (
+                <span
+                  key={purpose}
+                  className="rounded-card bg-brand-500 px-3 py-1 text-small font-semibold tracking-wide text-night-950"
+                >
+                  {purpose === 'aluguel' ? 'Alugar' : 'Comprar'}
+                </span>
+              ))}
               <span className="rounded-card bg-surface px-3 py-1 text-small font-medium text-ink">
                 {property.type}
               </span>
@@ -421,15 +432,48 @@ export function PropertyDetails() {
                         ? 'A partir de'
                         : 'Valor do imóvel'}
                   </span>
-                  <p
-                    className={`mt-1 font-display tracking-tight text-ink ${
-                      !view.price || view.price <= 0
-                        ? 'text-lead italic text-muted'
-                        : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
-                    }`}
-                  >
-                    {formatPrice(view)}
-                  </p>
+                  {isSaleAndRent ? (
+                    <div className="mt-1 space-y-1.5">
+                      <div>
+                        <span className="block text-xs font-medium uppercase tracking-wider text-muted">
+                          Venda
+                        </span>
+                        <p
+                          className={`font-display tracking-tight text-ink ${
+                            !salePrice || salePrice <= 0
+                              ? 'text-lead italic text-muted'
+                              : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
+                          }`}
+                        >
+                          {formatPrice({ price: salePrice ?? view.price, purpose: 'venda' })}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="block text-xs font-medium uppercase tracking-wider text-muted">
+                          Aluguel
+                        </span>
+                        <p
+                          className={`font-display tracking-tight text-ink ${
+                            !rentPrice || rentPrice <= 0
+                              ? 'text-lead italic text-muted'
+                              : 'text-2xl leading-tight'
+                          }`}
+                        >
+                          {formatPrice({ price: rentPrice, purpose: 'aluguel' })}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p
+                      className={`mt-1 font-display tracking-tight text-ink ${
+                        !view.price || view.price <= 0
+                          ? 'text-lead italic text-muted'
+                          : 'text-[clamp(1.9rem,2.6vw,2.5rem)] leading-tight'
+                      }`}
+                    >
+                      {formatPrice(view)}
+                    </p>
+                  )}
                   {multiUnit && (
                     <p className="mt-2 text-small text-muted">
                       {area}
@@ -449,9 +493,9 @@ export function PropertyDetails() {
                       )}
                     </p>
                   )}
-                  {property.condoFee && (
-                    <p className="mt-1 text-small text-muted">
-                      Condomínio: {formatPrice({ price: property.condoFee })}
+                  {condoFee != null && condoFee > 0 && (
+                    <p className="mt-2 text-small text-muted">
+                      Condomínio: {formatPrice({ price: condoFee, purpose: 'aluguel' })}
                     </p>
                   )}
                 </div>
@@ -631,11 +675,13 @@ export function PropertyDetails() {
       <div className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-between gap-3 border-t border-night-950/10 bg-white/95 px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-md pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium text-brand-800">
-            {multiUnit ? `${activeUnitName ?? property.title} · ${area}` : `${property.title} · ${property.type}`}
+            {multiUnit ? `${activeUnitName ?? headline} · ${area}` : `${headline} · ${property.type}`}
           </p>
           <p className="truncate font-sans text-base font-bold tracking-tight text-ink sm:text-lg">
             {startingPrice && <span className="text-xs font-medium text-muted">a partir de </span>}
-            {formatPrice(view)}
+            {isSaleAndRent && salePrice && rentPrice
+              ? `${formatPrice({ price: salePrice, purpose: 'venda' })} · ${formatPrice({ price: rentPrice, purpose: 'aluguel' })}`
+              : formatPrice(view)}
           </p>
         </div>
         <a

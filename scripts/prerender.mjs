@@ -32,14 +32,14 @@
  * ## Validade
  *
  * O conteúdo é um retrato do momento do build. Um imóvel cadastrado depois só
- * ganha o seu HTML no build seguinte — vale disparar um rebuild quando o
- * portfólio mudar. Enquanto isso ele cai no `index.html` genérico, que é
- * exatamente o comportamento de hoje.
+ * ganha o seu HTML no build seguinte — e, na Vercel, `middleware.js` cobre
+ * imóveis novos em tempo de execução usando a mesma lógica de `<head>`.
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildPublicApiUrl, renderPropertyHead } from './property-head.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
@@ -49,7 +49,6 @@ const API = (process.env.VITE_API_URL ?? 'http://localhost:3000').replace(
   ''
 )
 const ORG = process.env.VITE_API_ORG
-const SITE = 'Armangni Negócios Imobiliários'
 
 /**
  * Domínio público do site, para montar as URLs absolutas que os rastreadores
@@ -58,23 +57,8 @@ const SITE = 'Armangni Negócios Imobiliários'
  */
 const SITE_URL = (process.env.VITE_SITE_URL ?? '').replace(/\/$/, '')
 
-/** Escapa o que vai para dentro de um atributo HTML. */
-const attr = (value) =>
-  String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-
-const url = (path, params = {}) => {
-  const query = new URLSearchParams(params)
-  if (ORG) query.set('org', ORG)
-  const suffix = query.size ? `?${query}` : ''
-  return `${API}${path}${suffix}`
-}
-
 async function getJson(path, params) {
-  const response = await fetch(url(path, params))
+  const response = await fetch(buildPublicApiUrl(API, ORG, path, params))
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} em ${path}`)
   }
@@ -115,51 +99,6 @@ async function fetchDetail(code) {
   }
 }
 
-/** Primeiro parágrafo da descrição, ou uma frase montada com o que há. */
-function describe(property) {
-  const first = (property.description ?? '').split(/\n\s*\n/)[0]?.trim()
-  if (first) return first
-
-  const local = [property.address?.neighborhood, property.address?.city]
-    .filter(Boolean)
-    .join(', ')
-
-  return [property.title, local && `em ${local}`].filter(Boolean).join(' ')
-}
-
-/**
- * Troca as meta tags do template pelo conteúdo do imóvel.
- *
- * O `index.html` do build não traz `description`/`og:title`/`og:description`
- * (elas são declaradas por rota, em `lib/seo.ts`), então aqui elas são
- * inseridas logo após o `<title>`, que é o único que já existe e precisa ser
- * substituído.
- */
-function renderHead(template, property, detail) {
-  const name = property.title || `Imóvel ${property.code}`
-  const title = `${name} — ${property.code} · ${SITE}`
-  const description = describe(detail ?? property)
-  const image = detail?.images?.[0]?.url ?? property.coverImage
-
-  const tags = [
-    `<meta name="description" content="${attr(description)}" />`,
-    `<meta property="og:title" content="${attr(title)}" />`,
-    `<meta property="og:description" content="${attr(description)}" />`,
-    image ? `<meta property="og:image" content="${attr(image)}" />` : '',
-    SITE_URL
-      ? `<meta property="og:url" content="${attr(`${SITE_URL}/imovel/${property.code}`)}" />`
-      : '',
-    SITE_URL
-      ? `<link rel="canonical" href="${attr(`${SITE_URL}/imovel/${property.code}`)}" />`
-      : '',
-  ].filter(Boolean)
-
-  return template.replace(
-    /<title>[\s\S]*?<\/title>/,
-    `<title>${attr(title)}</title>\n    ${tags.join('\n    ')}`
-  )
-}
-
 async function main() {
   const template = await readFile(join(DIST, 'index.html'), 'utf8')
 
@@ -180,7 +119,7 @@ async function main() {
   await Promise.all(
     properties.map(async (property) => {
       const detail = await fetchDetail(property.code)
-      const html = renderHead(template, property, detail)
+      const html = renderPropertyHead(template, property, detail, SITE_URL)
 
       // Duas formas do mesmo arquivo, porque os hosts resolvem a URL sem
       // extensão de jeitos diferentes: uns procuram `<rota>/index.html`
