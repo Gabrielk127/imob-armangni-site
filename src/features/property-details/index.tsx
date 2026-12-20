@@ -152,7 +152,7 @@ export function PropertyDetails() {
 
           {/* Título & Badges */}
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-head font-light leading-[1.08] tracking-tight text-ink">
+            <h1 className="max-w-4xl text-balance font-display text-xl font-normal leading-tight tracking-tight text-ink sm:text-2xl lg:text-3xl">
               {headline}
             </h1>
             <div className="flex flex-wrap items-center gap-2">
