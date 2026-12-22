@@ -8,7 +8,6 @@ export { MapLoading } from './map-loading'
 /** Mesma altura do mapa, para a página não pular quando ele chega. */
 export const MAP_HEIGHT = {
   listing: 'h-[68svh] min-h-[420px] lg:h-[min(720px,calc(100svh-9rem))]',
-  home: 'h-[60svh] min-h-[380px] lg:h-[560px]',
 }
 
 // O Leaflet só é baixado quando um mapa vai aparecer na tela.
