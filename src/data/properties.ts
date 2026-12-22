@@ -59,6 +59,19 @@ export interface Property {
   condominium?: string
   /** Da menor para a maior área. Com mais de uma, o anúncio é multiunidade. */
   units: PropertyUnit[]
+  /** Ponto no mapa. Ausente quando o anúncio esconde a localização. */
+  location?: PropertyLocation
+}
+
+/**
+ * Em `approximate` a API arredonda o ponto e manda o raio: o mapa mostra uma
+ * área no bairro, nunca o endereço.
+ */
+export interface PropertyLocation {
+  lat: number
+  lng: number
+  approximate: boolean
+  radiusMeters?: number
 }
 
 const img = (id: string, w = 1400) =>

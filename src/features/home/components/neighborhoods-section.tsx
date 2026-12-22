@@ -1,11 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Building2, Home, Key } from '@/components/icons'
-import { IMAGES } from '@/data/properties'
 import { fadeUp, staggerContainer, viewportOnce } from '@/lib/motion'
 
 const stats = [
-  { icon: Building2, value: 'Gleba', label: 'Palhano' },
+  { icon: Building2, value: 'Londrina', label: 'e região' },
   { icon: Home, value: 'Alto', label: 'Padrão' },
   { icon: Key, value: '8328-J', label: 'CRECI' },
 ]
@@ -31,17 +30,17 @@ export function NeighborhoodsSection() {
         >
           <div className="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-float)]">
             <img
-              src={IMAGES.cityB}
-              alt="Vista de Londrina com os edifícios da Gleba Palhano"
+              src="/images/londrina-aerea.jpg"
+              alt="Vista aérea de Londrina com o Lago Igapó e os edifícios da cidade"
               loading="lazy"
               decoding="async"
               className="h-[380px] w-full object-cover sm:h-[520px] lg:h-[640px]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-night-950/65 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl glass p-5 text-white sm:inset-x-6 sm:bottom-6">
-              <div className="text-[11px] uppercase tracking-[0.25em] text-brand-200">Em destaque</div>
-              <div className="mt-1 font-display text-2xl">Gleba Palhano</div>
-              <div className="mt-1 text-small text-white/75">O endereço mais valorizado de Londrina</div>
+              <div className="text-[11px] uppercase tracking-[0.25em] text-brand-200">Onde atuamos</div>
+              <div className="mt-1 font-display text-2xl">Londrina e região</div>
+              <div className="mt-1 text-small text-white/75">Dos edifícios aos condomínios fechados</div>
             </div>
           </div>
           <div aria-hidden className="absolute -right-6 -top-6 hidden h-32 w-32 rounded-full bg-gradient-gold opacity-40 blur-3xl lg:block" />
@@ -55,8 +54,8 @@ export function NeighborhoodsSection() {
             Endereços que definem o <span className="text-brand-700">alto padrão</span> em Londrina.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-6 max-w-lg text-body text-muted">
-            Atuamos com força na Gleba Palhano e nos condomínios horizontais fechados, com oportunidades
-            selecionadas em Ibiporã, Rolândia e região.
+            Atuamos nos principais bairros de Londrina, de apartamentos e coberturas a casas em condomínios
+            fechados, com oportunidades selecionadas em Ibiporã, Rolândia e região.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">

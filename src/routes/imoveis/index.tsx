@@ -16,6 +16,8 @@ export interface ListingsSearch {
   suites?: string
   vagas?: string
   destaque?: string
+  /** `mapa` abre a listagem no mapa. */
+  ver?: string
 }
 
 const KEYS = [
@@ -31,6 +33,7 @@ const KEYS = [
   'suites',
   'vagas',
   'destaque',
+  'ver',
 ] as const
 
 export const Route = createFileRoute('/imoveis/')({

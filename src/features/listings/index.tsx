@@ -1,15 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useListingsSearch } from '@/hooks/use-listings-search'
-import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from '@/components/icons'
+import { ChevronDown, ChevronLeft, ChevronRight, List, Map as MapIcon, Search, SlidersHorizontal, X } from '@/components/icons'
 import { usePropertiesList } from '@/hooks/use-properties-list'
+import type { PropertyQuery } from '@/api/properties.api'
 import { usePropertyTypes } from '@/hooks/use-property-facets'
 import { PropertyCard } from '@/components/property-card'
 import { ListingsFilterSidebar } from '@/features/listings/components/listings-filter-sidebar'
 import type { FilterState } from '@/features/listings/components/listings-filter-sidebar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { buttonClass } from '@/components/ui/button'
+import { LazyPropertiesMap, MAP_HEIGHT } from '@/components/properties-map'
 
 const PAGE_SIZE = 9
+
+/** No mapa vão todos os resultados de uma vez. */
+const MAP_LIMIT = 100
 
 type SortKey = 'preco-desc' | 'preco-asc' | 'area-desc'
 
@@ -72,6 +77,17 @@ export function Listings() {
   )
 
   const query = params.get('q') ?? ''
+  const isMap = params.get('ver') === 'mapa'
+
+  const setView = (view: 'lista' | 'mapa') => {
+    const next = new URLSearchParams(params)
+    if (view === 'mapa') next.set('ver', 'mapa')
+    else next.delete('ver')
+    setParams(next)
+  }
+
+  /** Limpa os filtros sem sair do modo de visualização. */
+  const clearFilters = () => setParams(new URLSearchParams(isMap ? { ver: 'mapa' } : {}))
 
   useEffect(() => {
     setPage(1)
@@ -91,10 +107,7 @@ export function Listings() {
         ? (['price', 'asc'] as const)
         : (['price', 'desc'] as const)
 
-  const { data, isPending, isPaused, isError, isPlaceholderData, refetch } =
-    usePropertiesList({
-      page,
-      limit: PAGE_SIZE,
+  const filterQuery: PropertyQuery = {
       search: query || undefined,
       purpose:
         currentFilters.purpose === 'venda'
@@ -112,12 +125,15 @@ export function Listings() {
       minSuites: toNumber(currentFilters.minSuites),
       minParkingSpaces: toNumber(currentFilters.minParking),
       isFeatured: currentFilters.isFeatured || undefined,
-      sortBy,
-      sortOrder,
-    })
+  }
+
+  const { data, isPending, isPaused, isError, isPlaceholderData, refetch } =
+    usePropertiesList({ ...filterQuery, page, limit: PAGE_SIZE, sortBy, sortOrder }, { enabled: !isMap })
+
+  const mapList = usePropertiesList({ ...filterQuery, page: 1, limit: MAP_LIMIT }, { enabled: isMap })
 
   const results = data?.data ?? []
-  const total = data?.meta.total ?? 0
+  const total = (isMap ? mapList.data?.meta.total : data?.meta.total) ?? 0
   const totalPages = Math.max(1, data?.meta.totalPages ?? 1)
   const pageItems = results
 
@@ -237,7 +253,7 @@ export function Listings() {
                   </button>
 
                   {/* Ordenação */}
-                  <label className="relative flex h-11 min-w-0 basis-1/2 items-center justify-between rounded-full bg-surface/70 sm:basis-auto">
+                  <label className={`relative h-11 min-w-0 basis-1/2 items-center justify-between rounded-full bg-surface/70 sm:basis-auto ${isMap ? 'hidden' : 'flex'}`}>
                     <span className="sr-only">Ordenar imóveis por</span>
                     <select
                       value={sort}
@@ -252,6 +268,30 @@ export function Listings() {
                     </select>
                     <ChevronDown className="pointer-events-none absolute right-3.5 h-4 w-4 text-muted" />
                   </label>
+                </div>
+
+                {/* Lista ou mapa */}
+                <div role="group" aria-label="Modo de visualização" className="flex h-11 shrink-0 rounded-full bg-surface/70 p-1">
+                  {([
+                    ['lista', 'Lista', List],
+                    ['mapa', 'Mapa', MapIcon],
+                  ] as const).map(([value, label, Icon]) => {
+                    const active = (value === 'mapa') === isMap
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setView(value)}
+                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors sm:flex-none ${
+                          active ? 'bg-night-950 text-white shadow-xs' : 'text-ink hover:bg-white'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                        {label}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -352,7 +392,7 @@ export function Listings() {
 
                   <button
                     type="button"
-                    onClick={() => setParams(new URLSearchParams())}
+                    onClick={clearFilters}
                     className="ml-auto text-small font-semibold text-brand-800 hover:underline"
                   >
                     Limpar todos
@@ -360,8 +400,25 @@ export function Listings() {
                 </div>
               )}
 
-              {/* Grid de Imóveis */}
-              {isPending && !isPaused ? (
+              {/* Grid de Imóveis (ou mapa) */}
+              {isMap ? (
+                mapList.isError ? (
+                  <div className="rounded-card bg-white p-16 text-center shadow-[var(--shadow-card)]">
+                    <h3 className="font-display text-2xl font-light text-ink">
+                      Não foi possível carregar o mapa no momento.
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => void mapList.refetch()}
+                      className={buttonClass({ variant: 'primary', size: 'md', className: 'mt-6 font-semibold' })}
+                    >
+                      Tentar novamente
+                    </button>
+                  </div>
+                ) : (
+                  <LazyPropertiesMap properties={mapList.data?.data} heightClass={MAP_HEIGHT.listing} />
+                )
+              ) : isPending && !isPaused ? (
                 <div
                   className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
                   aria-busy="true"
@@ -412,7 +469,7 @@ export function Listings() {
                   {activeFiltersCount > 0 && (
                     <button
                       type="button"
-                      onClick={() => setParams(new URLSearchParams())}
+                      onClick={clearFilters}
                       className={buttonClass({
                         variant: 'primary',
                         size: 'md',
@@ -436,7 +493,7 @@ export function Listings() {
               )}
 
               {/* Paginação */}
-              {totalPages > 1 && (
+              {!isMap && totalPages > 1 && (
                 <nav className="pt-8 flex items-center justify-center gap-2" aria-label="Paginação">
                   <button
                     type="button"
