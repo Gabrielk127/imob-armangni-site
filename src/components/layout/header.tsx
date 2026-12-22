@@ -68,10 +68,7 @@ export function Header() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', damping: 22, stiffness: 110 }}
+      <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 w-full transition-all duration-500',
           light
@@ -128,7 +125,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <MobileDrawer open={open} onClose={() => setOpen(false)} />
     </>

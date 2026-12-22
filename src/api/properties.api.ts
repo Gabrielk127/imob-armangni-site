@@ -1,5 +1,5 @@
 import { getJson } from '@/lib/http'
-import type { Property, PropertyUnit, Purpose } from '@/data/properties'
+import type { Property, PropertyLocation, PropertyUnit, Purpose } from '@/data/properties'
 
 /** Formato devolvido por `/public/properties`. */
 interface PublicAddress {
@@ -13,6 +13,7 @@ interface PublicAddress {
   postalCode?: string
   latitude?: number | null
   longitude?: number | null
+  radiusMeters?: number
 }
 
 interface PublicUnit {
@@ -149,6 +150,21 @@ function addressLine(address: PublicAddress | null | undefined): string {
   return [address.street, address.number].filter(Boolean).join(', ')
 }
 
+function toLocation(
+  address: PublicAddress | null | undefined
+): PropertyLocation | undefined {
+  const lat = address?.latitude
+  const lng = address?.longitude
+  if (typeof lat !== 'number' || typeof lng !== 'number') return undefined
+  const approximate = address?.precision === 'APPROXIMATE'
+  return {
+    lat,
+    lng,
+    approximate,
+    radiusMeters: approximate ? (address?.radiusMeters ?? 1000) : undefined,
+  }
+}
+
 function toParagraphs(description: string | null): string[] {
   if (!description) return []
   return description
@@ -214,6 +230,7 @@ function toProperty(
     condoFeatures: extra.condoFeatures,
     condominium: item.condominium?.name ?? undefined,
     units,
+    location: toLocation(item.address),
   }
 }
 

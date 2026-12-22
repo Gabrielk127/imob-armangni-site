@@ -1,4 +1,5 @@
 import { Hero } from '@/features/home/components/hero'
+import { MapSection } from '@/features/home/components/map-section'
 import { FeaturedSection } from '@/features/home/components/featured-section'
 import { HomeBannersCarousel } from '@/features/home/components/home-banners-carousel'
 import { ValuationSection } from '@/features/home/components/valuation-section'
@@ -10,6 +11,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <MapSection />
       <FeaturedSection />
       <ValuationSection />
       <HomeBannersCarousel />
