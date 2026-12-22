@@ -11,16 +11,17 @@ import { cn } from '@/lib/utils'
 import { MapLoading } from './map-loading'
 
 /**
- * Desenho do mapa: Stadia "Alidade Smooth", claro e discreto. Em localhost
- * funciona sem conta; em produção o Stadia libera pelo domínio cadastrado na
- * conta (sem chave no código). `VITE_MAP_TILES_URL` troca de provedor.
+ * Desenho do mapa: o mesmo servidor do OpenStreetMap que a TechImob usa, sem
+ * conta nem chave. A política dele pede o crédito visível e proíbe uso pesado
+ * (baixar em massa), o que não é o caso de um site de imobiliária.
+ * `VITE_MAP_TILES_URL` troca de provedor se um dia precisar.
  */
 const env = (import.meta as unknown as { env: Record<string, string | undefined> }).env
 const TILES_URL =
-  env.VITE_MAP_TILES_URL ?? 'https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png'
+  env.VITE_MAP_TILES_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILES_ATTRIBUTION =
   env.VITE_MAP_TILES_ATTRIBUTION ??
-  '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 
 /** Centro de Londrina, para quando nenhum imóvel tem localização. */
 const LONDRINA: L.LatLngTuple = [-23.3045, -51.1696]
