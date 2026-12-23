@@ -114,6 +114,12 @@ export function HomeBannersCarousel() {
               {/* Imagem de Fundo com alto nível de detalhe */}
               <img
                 src={currentSlide.image}
+                srcSet={[640, 960, 1200]
+                  .map((w) => `${currentSlide.image.replace(/w=\d+/, `w=${w}`)} ${w}w`)
+                  .join(', ')}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                loading="lazy"
+                decoding="async"
                 alt={currentSlide.title}
                 className="h-full w-full object-cover brightness-[0.7]"
               />

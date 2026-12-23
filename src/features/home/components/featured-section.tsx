@@ -22,7 +22,7 @@ function CarouselSkeleton() {
 }
 
 export function FeaturedSection() {
-  const { data: propertyTypes = [] } = usePropertyTypes()
+  const { data: propertyTypes = [], isPending: isTypesPending } = usePropertyTypes()
   const casaTypeId = propertyTypes.find((t) => t.name.toLowerCase() === 'casa')?.id
   const apTypeId = propertyTypes.find((t) => t.name.toLowerCase() === 'apartamento')?.id
   const sobradoTypeId = propertyTypes.find((t) => t.name.toLowerCase() === 'sobrado')?.id
@@ -41,7 +41,7 @@ export function FeaturedSection() {
     typeId: casaTypeId,
     limit: 25,
     sortBy: 'relevance',
-  })
+  }, { enabled: Boolean(casaTypeId) })
   const condoHouseProperties = (() => {
     const list =
       housesData?.data ?? []
@@ -65,7 +65,7 @@ export function FeaturedSection() {
     typeId: apTypeId,
     limit: 16,
     sortBy: 'relevance',
-  })
+  }, { enabled: Boolean(apTypeId) })
   const apartmentProperties =
     apartmentsData?.data ?? []
 
@@ -74,7 +74,7 @@ export function FeaturedSection() {
     typeId: sobradoTypeId,
     limit: 16,
     sortBy: 'relevance',
-  })
+  }, { enabled: Boolean(sobradoTypeId) })
   const sobradoProperties =
     sobradosData?.data ?? []
 
@@ -142,7 +142,7 @@ export function FeaturedSection() {
         </div>
 
         <div className="mt-8">
-          {isHousesPending && (!condoHouseProperties || condoHouseProperties.length === 0) ? (
+          {(isTypesPending || (casaTypeId && isHousesPending)) && (!condoHouseProperties || condoHouseProperties.length === 0) ? (
             <CarouselSkeleton />
           ) : condoHouseProperties.length > 0 ? (
             <PropertyCarousel properties={condoHouseProperties} label="Casas em Condomínio Fechado" />
@@ -179,7 +179,7 @@ export function FeaturedSection() {
         </div>
 
         <div className="mt-8">
-          {isApartmentsPending && (!apartmentProperties || apartmentProperties.length === 0) ? (
+          {(isTypesPending || (apTypeId && isApartmentsPending)) && (!apartmentProperties || apartmentProperties.length === 0) ? (
             <CarouselSkeleton />
           ) : apartmentProperties.length > 0 ? (
             <PropertyCarousel properties={apartmentProperties} label="Apartamentos de Alto Padrão" />
@@ -216,7 +216,7 @@ export function FeaturedSection() {
         </div>
 
         <div className="mt-8">
-          {isSobradosPending && (!sobradoProperties || sobradoProperties.length === 0) ? (
+          {(isTypesPending || (sobradoTypeId && isSobradosPending)) && (!sobradoProperties || sobradoProperties.length === 0) ? (
             <CarouselSkeleton />
           ) : sobradoProperties.length > 0 ? (
             <PropertyCarousel properties={sobradoProperties} label="Sobrados Exclusivos" />

@@ -171,7 +171,7 @@ function TypeSelect({ value, onChange, options }: { value: string; onChange: (v:
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Tipo de imóvel"
+        aria-label={`${label(value)}, tipo de imóvel`}
         onClick={() => setOpen((v) => !v)}
         className="flex h-14 w-full min-w-0 items-center gap-2 rounded-full glass-night pl-5 pr-4 text-left text-body text-white outline-none focus-visible:ring-2 focus-visible:ring-brand-300/60 sm:h-full sm:min-h-14 sm:border-0 sm:bg-transparent sm:bg-none sm:shadow-none sm:backdrop-blur-none"
       >

@@ -1,0 +1,22 @@
+# Armangni Negócios Imobiliários
+
+> Imobiliária de alto padrão em Londrina (PR), CRECI 8328-J. Venda e locação de apartamentos, coberturas, casas em condomínio fechado, sobrados e terrenos em Londrina e região (Ibiporã, Rolândia), com atendimento personalizado.
+
+## Páginas principais
+
+- [Início](https://www.armangni.com.br/): destaques, casas em condomínio, apartamentos, sobrados e bairros onde atuamos.
+- [Imóveis](https://www.armangni.com.br/imoveis): listagem completa com filtros por finalidade, tipo, bairro, preço, quartos e área, e visualização em mapa.
+- [Imóveis à venda](https://www.armangni.com.br/imoveis?finalidade=venda)
+- [Imóveis para alugar](https://www.armangni.com.br/imoveis?finalidade=aluguel)
+- [Política de privacidade](https://www.armangni.com.br/politica-de-privacidade)
+
+## Páginas de imóvel
+
+Cada imóvel tem uma página em `https://www.armangni.com.br/imovel/{código}`, por exemplo [SO0003](https://www.armangni.com.br/imovel/SO0003), com fotos, preço, características, localização e contato com o corretor.
+
+## Contato
+
+- WhatsApp e telefone: (43) 99170-8520 — https://wa.me/5543991708520
+- E-mail: contato.armangni@gmail.com
+- Endereço: Avenida Adhemar Pereira de Barros, 630, Bela Suíça, Londrina - PR
+- Instagram: https://www.instagram.com/armangni.imoveis/
