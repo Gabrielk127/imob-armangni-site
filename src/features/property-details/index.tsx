@@ -131,7 +131,7 @@ export function PropertyDetails() {
   const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
-    <div className="min-h-screen bg-paper pt-24 sm:pt-28 pb-28 lg:pb-20">
+    <div className="min-h-screen bg-paper pt-[72px] sm:pt-20 pb-28 lg:pb-20">
       {/* Topo / Cabeçalho do Imóvel */}
       <section className="bg-surface/60 py-8">
         <div className="container-page">
