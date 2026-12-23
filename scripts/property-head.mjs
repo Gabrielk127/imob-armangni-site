@@ -56,10 +56,14 @@ export function renderPropertyHead(template, property, detail, siteUrl = '') {
       : '',
   ].filter(Boolean)
 
-  const cleaned = template.replace(
-    /<meta\s+name=["']description["'][^>]*>\s*/gi,
-    ''
-  )
+  // Remove a descrição e as tags og padrão da home (título, descrição e
+  // imagem) para que só as do imóvel fiquem na página.
+  const cleaned = template
+    .replace(/<meta\s+name=["']description["'][^>]*>\s*/gi, '')
+    .replace(
+      /<meta\s+property=["']og:(title|description|image(:[a-z]+)?|url)["'][^>]*>\s*/gi,
+      ''
+    )
 
   return cleaned.replace(
     /<title>[\s\S]*?<\/title>/,
