@@ -30,7 +30,7 @@ export function NeighborhoodsSection() {
         >
           <div className="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-float)]">
             <img
-              src="/images/londrina-aerea.jpg"
+              src="/images/londrina-aerea.webp"
               alt="Vista aérea de Londrina com o Lago Igapó e os edifícios da cidade"
               loading="lazy"
               decoding="async"
